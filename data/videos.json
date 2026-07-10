@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "id": 1,
+      "title": "凝视之境现代艺术群展——艺术家吴谦专访",
+      "category": "创作过程",
+      "bvid": "BV1BU421d7St",
+      "cover": "images/videos/video-01.jpg"
+    },
+    {
+      "id": 2,
+      "title": "专访艺术家吴谦：艺术越是民族的，越是世界的",
+      "category": "创作过程",
+      "bvid": "BV1wEGXzNEtY",
+      "cover": "images/videos/video-02.jpg"
+    }
+  ]
+}

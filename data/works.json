@@ -1,0 +1,68 @@
+{
+  "works": [
+    {
+      "id": 1,
+      "title": "彩 2022-7",
+      "series": "彩",
+      "category": "布面综合材料",
+      "year": 2022,
+      "material": "布面油画",
+      "size": "80×130cm",
+      "description": "",
+      "image": "images/works/work-01.jpg",
+      "thumbnail": "images/works/work-01-thumb.jpg",
+      "featured": true,
+      "order": 1,
+      "status": "not_for_sale",
+      "price": ""
+    },
+    {
+      "id": 2,
+      "title": "彩 2025-4",
+      "series": "彩",
+      "category": "布面综合材料",
+      "year": 2025,
+      "material": "布面油画",
+      "size": "85×85cm",
+      "description": "",
+      "image": "images/works/work-02.jpg",
+      "thumbnail": "images/works/work-02-thumb.jpg",
+      "featured": true,
+      "order": 2,
+      "status": "on_sale",
+      "price": "￥1000000"
+    },
+    {
+      "id": 3,
+      "title": "梅西",
+      "series": "足球力量",
+      "category": "布面综合材料",
+      "year": 2022,
+      "material": "布面油画",
+      "size": "120×150cm",
+      "description": "该组画以虚实结合的方式，刻画了球员的经典形象，传递出“拼搏成就梦想”的足球精神，网状的抽象背景隐喻着“足球将世界相连，将所有人相连”的美好寓意。",
+      "image": "images/works/work-03.jpg",
+      "thumbnail": "images/works/work-03-thumb.jpg",
+      "featured": true,
+      "order": 3,
+      "status": "on_sale",
+      "price": "￥1000000"
+    },
+    {
+      "id": 4,
+      "title": "内马尔",
+      "series": "足球力量",
+      "category": "布面综合材料",
+      "year": 2022,
+      "material": "布面油画",
+      "size": "120×150cm",
+      "description": "该组画以虚实结合的方式，刻画了球员的经典形象，传递出“拼搏成就梦想”的足球精神，网状的抽象背景隐喻着“足球将世界相连，将所有人相连”的美好寓意。",
+      "image": "images/works/work-04.jpg",
+      "thumbnail": "images/works/work-04-thumb.jpg",
+      "featured": true,
+      "order": 4,
+      "status": "exhibition",
+      "price": ""
+    }
+  ]
+}

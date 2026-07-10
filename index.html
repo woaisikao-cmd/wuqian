@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吴谦 — 当代艺术家</title>
+<meta name="description" content="吴谦，1991年生于厦门，当代艺术家，毕业于纽约大学与哥伦比亚大学东亚研究所，以"墨、蓝、翠、彩"四大系列探索"东西遇合"，融合东方水墨精神与西方抽象表现主义。">
+<!-- 小白讲解：这个 meta 让浏览器请求外部图片时不带 Referer 头，
+     这样 B站等网站的防盗链就不会拦截封面图，视频封面就能正常显示了 -->
+<meta name="referrer" content="no-referrer">
+
+<!-- ============================================================
+     Open Graph 标签 — 微信/QQ/微博等分享时显示的卡片信息
+     小白讲解：微信里把网址分享给好友时，会显示一个卡片，包含标题、描述和图片。
+       这些 og: 标签就是告诉微信"标题是什么、描述是什么、图片是什么"。
+       注意：微信爬虫不执行 JavaScript，所以这些标签必须直接写在 HTML 里，
+       不能用 JS 动态生成。管理工具保存"分享卡片"设置时，会自动更新下面这些标签。
+       og:image 必须是完整的网址（https://开头），不能是相对路径。
+     ============================================================ -->
+<meta property="og:title" content="吴谦 — 当代艺术家">
+<meta property="og:description" content="吴谦，1991年生于厦门，当代艺术家，毕业于纽约大学与哥伦比亚大学东亚研究所，以"墨、蓝、翠、彩"四大系列探索"东西遇合"，融合东方水墨精神与西方抽象表现主义。">
+<meta property="og:image" content="https://woaisikao-cmd.github.io/chenhetian-Artist/images/site/share-card.jpg?v=20260710">
+<meta property="og:url" content="https://woaisikao-cmd.github.io/chenhetian-Artist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="吴谦艺术作品集">
+<!-- Twitter Card 标签 — 分享到 Twitter/X、Facebook 等平台时显示 -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="吴谦 — 当代艺术家">
+<meta name="twitter:description" content="吴谦，1991年生于厦门，当代艺术家，毕业于纽约大学与哥伦比亚大学东亚研究所，以"墨、蓝、翠、彩"四大系列探索"东西遇合"，融合东方水墨精神与西方抽象表现主义。">
+<meta name="twitter:image" content="https://woaisikao-cmd.github.io/chenhetian-Artist/images/site/share-card.jpg?v=20260710">
+
+<!-- ============================================================
+     所有 CSS 内联 — Apple 设计风格（极简白底 + 系统蓝 + 毛玻璃 + 多层柔和阴影）
+     小白讲解：这套配色参考苹果官网，干净高级。强调色只用一个蓝色 #007AFF，
+     不会出现彩虹色；圆角和阴影都偏大偏柔，看起来有"呼吸感"。
+     ============================================================ -->
+<style>
+/* ---------- 字体（Apple 风格：用系统字体栈，不引外部字体，加载快且苹果设备自动用 SF Pro） ---------- */
+/* 小白讲解：原来用 Google Fonts 引入 Playfair 和思源字体，现在改成 -apple-system。
+   在 iPhone/Mac 上会自动用苹果官方的 SF Pro 字体，Windows 上用 Segoe UI，都不用联网下载。 */
+
+/* ---------- CSS 变量 — Apple 亮色主题（白底 + 系统蓝 #007AFF） ---------- */
+:root {
+  /* 背景与表面：纯白底 + 浅灰分组底，Apple 标志性配色 */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F5F5F7;
+  --color-surface: #FFFFFF;
+  /* 文字：近黑主文字 + 灰色次文字，Apple 官网同款 */
+  --color-text: #1D1D1F;
+  --color-text-secondary: #6E6E73;
+  --color-text-muted: #86868B;
+  /* 强调色：iOS 系统蓝，唯一 accent，绝不彩虹 */
+  --color-accent: #007AFF;
+  --color-accent-hover: #0066CC;
+  /* 分隔线：1px 半透明黑，发丝级 */
+  --color-border: rgba(0,0,0,0.1);
+  --color-overlay: rgba(0,0,0,0.72);
+  /* 导航栏：毛玻璃半透明白 + 强模糊，Apple 浮动栏质感 */
+  --nav-bg: rgba(255,255,255,0.72);
+  --nav-blur: blur(20px) saturate(180%);
+  /* 阴影：多层柔和大模糊，绝不用硬偏移投影 */
+  --card-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 12px 28px rgba(0,0,0,0.08);
+  --card-shadow-hover: 0 8px 12px rgba(0,0,0,0.06), 0 20px 40px rgba(0,0,0,0.12);
+  /* 字体栈：-apple-system 优先，兜底无衬线 */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  /* 字号阶梯 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+  --text-hero: clamp(3rem, 8vw, 6rem);
+  /* 间距阶梯 */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  /* 圆角：连续曲率感，卡片 14px / 容器 20px，比原来更大更柔和 */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  /* 动效：Apple 弹性物理曲线，非 ease，更自然有惯性 */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-base: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --masonry-columns: 3;
+  --masonry-gap: 16px;
+}
+
+/* ---------- 夜间模式（Apple 暗色：纯黑底 + 亮文字 + 亮蓝强调） ---------- */
+[data-theme="dark"] {
+  --color-bg: #000000;
+  --color-bg-alt: #1D1D1F;
+  --color-surface: #1C1C1E;
+  --color-text: #F5F5F7;
+  --color-text-secondary: #AEAEB2;
+  --color-text-muted: #86868B;
+  --color-accent: #0A84FF;
+  --color-accent-hover: #409CFF;
+  --color-border: rgba(255,255,255,0.1);
+  --color-overlay: rgba(0,0,0,0.85);
+  --nav-bg: rgba(0,0,0,0.72);
+  --card-shadow: 0 4px 6px rgba(0,0,0,0.2), 0 12px 28px rgba(0,0,0,0.4);
+  --card-shadow-hover: 0 8px 12px rgba(0,0,0,0.3), 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* ---------- 重置 ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.7;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; transition: color var(--transition-fast); }
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { list-style: none; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; font-size: inherit; color: inherit; }
+
+/* ---------- 容器 ---------- */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-xl); }
+.container-wide { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 var(--space-xl); }
+
+/* ---------- 导航栏 ---------- */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-base);
+}
+.navbar.scrolled { border-bottom-color: var(--color-border); box-shadow: 0 1px 8px rgba(0,0,0,0.05); }
+.navbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; padding: 0 var(--space-xl);
+  max-width: 1400px; margin: 0 auto;
+}
+.nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; }
+.nav-logo:hover { color: var(--color-accent); }
+.nav-logo-wrap { display: flex; align-items: center; gap: 12px; }
+.nav-links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-link {
+  font-size: var(--text-sm); letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--color-text-secondary); position: relative; padding: var(--space-xs) 0;
+  cursor: pointer; background: none; border: none;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px;
+  background: var(--color-accent); transition: width var(--transition-base);
+}
+.nav-link:hover, .nav-link.active { color: var(--color-text); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* 夜间模式切换 */
+.theme-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: var(--radius-full);
+  transition: all var(--transition-fast); color: var(--color-text-secondary);
+}
+.theme-toggle:hover { background: var(--color-bg-alt); color: var(--color-accent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+/* 汉堡菜单 */
+.nav-hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 36px; height: 36px; gap: 5px; }
+.nav-hamburger span { display: block; width: 20px; height: 1.5px; background: var(--color-text); transition: all var(--transition-base); }
+.nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.nav-mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+  background: var(--color-bg); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2xl);
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu .nav-link { font-size: var(--text-xl); }
+
+/* ---------- 页面切换 ---------- */
+.page { display: none; min-height: 100vh; padding-top: 72px; }
+.page.active { display: block; animation: pageFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; width: 100%; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  margin-top: -72px;
+}
+/* Ken Burns 效果：背景图缓慢缩放+平移，让首页更有生命力（Apple 风格幅度更小更克制） */
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; filter: brightness(0.6); transform: scale(1.05); animation: kenBurns 20s cubic-bezier(0.25,0.46,0.45,0.94) infinite alternate; }
+@keyframes kenBurns {
+  0% { transform: scale(1.05) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-0.8%, -0.8%); }
+  100% { transform: scale(1.08) translate(0.8%, 0.8%); }
+}
+/* overlay 调浅：Apple 风格首屏要透气，不压暗太多 */
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.08) 40%, rgba(0,0,0,0.5) 100%); }
+.hero-content { position: relative; z-index: 1; text-align: center; color: #ffffff; padding: 0 var(--space-xl); }
+/* 大标题：Apple 风格 Semibold(600) + 紧字距(-0.03em)，不用粗体 700，更精致 */
+.hero-title {
+  font-family: var(--font-display); font-size: var(--text-hero); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--space-lg);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.18);
+  animation: heroReveal 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s both;
+}
+/* 副标题：去掉斜体，改为 Regular 400，Apple 风格不用 serif italic */
+.hero-subtitle {
+  font-family: var(--font-body); font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 400; color: rgba(255,255,255,0.92);
+  margin: 0 auto var(--space-2xl); max-width: 620px; line-height: 1.7;
+  animation: heroReveal 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.5s both;
+}
+.hero-actions { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; animation: heroReveal 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.8s both; }
+@keyframes heroReveal { from { opacity: 0; transform: translateY(20px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+.scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 1; color: rgba(255,255,255,0.6); animation: scrollBounce 2s ease-in-out infinite; }
+.scroll-indicator svg { width: 24px; height: 24px; }
+@keyframes scrollBounce { 0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.6; } 50% { transform: translateX(-50%) translateY(10px); opacity: 1; } }
+
+/* ---------- 按钮（Apple 风格：全胶囊圆角，不全大写，蓝色主按钮） ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  padding: 12px 28px; font-size: var(--text-sm); font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-full); transition: all var(--transition-base);
+  cursor: pointer; white-space: nowrap; border: 1px solid transparent;
+}
+.btn-primary { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,122,255,0.3); }
+.btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+.btn-outline-dark { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn-outline-dark:hover { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.btn-sm { padding: 8px 20px; font-size: var(--text-xs); }
+
+/* ---------- 章节 ---------- */
+.section { padding: var(--space-4xl) 0; }
+.section-header { text-align: center; margin-bottom: var(--space-3xl); }
+.section-label { font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-sm); }
+.section-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+.section-desc { font-size: var(--text-base); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto; }
+
+/* ---------- 作品卡片 ---------- */
+.featured-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-lg); }
+.work-card {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  cursor: pointer; transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: var(--color-surface);
+}
+.work-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.work-card-img-wrap { position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--color-bg-alt); }
+.work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow), opacity 0.4s ease; }
+.work-card:hover img { transform: scale(1.05); }
+/* 图片加载中时的骨架屏效果（淡灰色背景 + 微光动画） */
+.work-card-img-wrap { background: linear-gradient(110deg, var(--color-bg-alt) 30%, var(--color-border) 50%, var(--color-bg-alt) 70%); background-size: 200% 100%; animation: skeletonShimmer 1.5s infinite linear; }
+.work-card img { opacity: 0; }
+.work-card img.loaded { opacity: 1; }
+@keyframes skeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.work-card-info { padding: var(--space-md) var(--space-lg); }
+.work-card-title { font-family: var(--font-serif); font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-xs); }
+.work-card-meta { font-size: var(--text-xs); color: var(--color-text-muted); display: flex; gap: var(--space-md); flex-wrap: wrap; }
+
+/* 作品状态角标（图片左上角）+ 价格 */
+.work-status-badge {
+  position: absolute; top: 12px; left: 12px;
+  padding: 4px 10px; border-radius: var(--radius-full);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  z-index: 2; color: #fff;
+}
+.work-status-badge.on_sale { background: rgba(46,125,50,0.85); }
+.work-status-badge.sold { background: rgba(21,101,192,0.85); }
+.work-status-badge.exhibition { background: rgba(245,124,0,0.85); }
+.work-status-badge.not_for_sale { background: rgba(97,97,97,0.85); }
+.work-status-text { font-size: var(--text-xs); color: var(--color-accent); margin-top: var(--space-xs); font-weight: 500; }
+
+/* ---------- 展览预览 ---------- */
+.exhibition-preview {
+  background: var(--color-bg-alt); border-radius: var(--radius-xl);
+  padding: var(--space-2xl) var(--space-3xl);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-xl); margin-top: var(--space-3xl);
+}
+.exhibition-preview-text h3 { font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+.exhibition-preview-text p { color: var(--color-text-secondary); font-size: var(--text-sm); }
+.exhibition-date { font-size: var(--text-xs); color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: var(--space-xs); }
+
+/* ---------- 展览大图轮播（手机端左右滑动） ---------- */
+.exhibition-carousel {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  gap: 0; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.exhibition-carousel::-webkit-scrollbar { display: none; }   /* 隐藏滚动条，更美观 */
+.exhibition-carousel .carousel-item {
+  flex-shrink: 0; scroll-snap-align: start; width: 100%;
+  cursor: pointer; position: relative;
+}
+.exhibition-carousel .carousel-item img {
+  display: block; width: 100%; height: 520px; object-fit: cover;
+}
+.exhibition-carousel .carousel-item .carousel-counter {
+  position: absolute; bottom: 12px; right: 12px;
+  background: rgba(0,0,0,0.6); color: #fff; font-size: 12px;
+  padding: 4px 10px; border-radius: 999px;
+}
+@media (max-width: 768px) {
+  .exhibition-carousel .carousel-item img { height: 320px; }
+}
+
+/* ---------- 时间线缩略图列表 ---------- */
+.timeline-thumbs {
+  display: flex; gap: 8px; margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+.timeline-thumb {
+  width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-md);
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+.timeline-thumb:hover { transform: scale(1.05); border-color: var(--color-accent); box-shadow: var(--shadow-md); }
+
+/* ---------- 分类筛选栏 ---------- */
+.filter-bar { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-lg) 0; flex-wrap: wrap; }
+.filter-btn {
+  padding: 9px 22px; font-size: var(--text-sm); letter-spacing: 0.04em;
+  color: var(--color-text-secondary); border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); transition: all var(--transition-base); background: transparent;
+}
+.filter-btn:hover { color: var(--color-text); border-color: var(--color-text); }
+.filter-btn.active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+
+/* 筛选按钮容器：横向排列 + 间距 */
+/* 小白讲解：按钮放在 #works-filter-buttons / #videos-filter-buttons 这两个 div 里，
+   必须给这两个 div 设置 display:flex，按钮才会横向排列；
+   gap 控制按钮之间的间距（横向14px、换行时纵向10px），避免按钮挨在一起。 */
+#works-filter-buttons, #videos-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+/* 搜索框（放在筛选栏右侧） */
+.search-box { position: relative; margin-left: auto; }
+.search-box input {
+  padding: 8px 16px 8px 36px; font-size: var(--text-sm);
+  border: 1px solid var(--color-border); border-radius: var(--radius-full);
+  background: var(--color-surface); color: var(--color-text); width: 200px;
+  transition: all var(--transition-base); font-family: var(--font-body);
+}
+.search-box input:focus { outline: none; border-color: var(--color-accent); width: 260px; }
+.search-box input::placeholder { color: var(--color-text-muted); }
+.search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--color-text-muted); }
+
+/* 筛选下拉框（作品分类 / 作品系列） */
+.filter-select {
+  padding: 9px 16px; font-size: var(--text-sm); letter-spacing: 0.04em;
+  color: var(--color-text-secondary); border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); background: var(--color-surface);
+  transition: all var(--transition-base); font-family: var(--font-body);
+  cursor: pointer; min-width: 120px;
+}
+.filter-select:hover:not(:disabled) { color: var(--color-text); border-color: var(--color-text); }
+.filter-select:focus { outline: none; border-color: var(--color-accent); }
+.filter-select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- 瀑布流 ---------- */
+.masonry { columns: var(--masonry-columns); column-gap: var(--masonry-gap); }
+.masonry-item {
+  break-inside: avoid; margin-bottom: var(--masonry-gap);
+  position: relative; border-radius: var(--radius-md); overflow: hidden;
+  cursor: pointer; transition: transform var(--transition-base);
+}
+.masonry-item:hover { transform: scale(1.01); }
+.masonry-item img { width: 100%; display: block; border-radius: var(--radius-md); transition: filter var(--transition-base), opacity 0.4s ease; opacity: 0; }
+.masonry-item img.loaded { opacity: 1; }
+.masonry-item:hover img { filter: brightness(0.9); }
+.masonry-item-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.75) 100%);
+  opacity: 0; transition: opacity var(--transition-base);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: var(--space-lg); border-radius: var(--radius-md);
+}
+.masonry-item:hover .masonry-item-overlay { opacity: 1; }
+.masonry-item-overlay h4 { color: #fff; font-family: var(--font-serif); font-size: var(--text-base); margin-bottom: var(--space-xs); }
+.masonry-item-overlay p { color: rgba(255,255,255,0.75); font-size: var(--text-xs); }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: var(--color-overlay);
+  /* Apple 毛玻璃：把弹窗下面的内容糊掉，即使半透明也看不清背后文字 */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  align-items: center; justify-content: center;
+  padding: 40px;
+}
+.lightbox.open { display: flex; animation: fadeInQuick 0.25s ease; }
+@keyframes fadeInQuick { from { opacity: 0; } to { opacity: 1; } }
+.lightbox-content { display: flex; max-width: 90vw; max-height: 90vh; gap: var(--space-xl); align-items: center; }
+.lightbox-image-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; max-height: 85vh; min-width: 0; }
+.lightbox-image-wrapper img { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: var(--radius-md); }
+.lightbox-info { width: 280px; color: #fff; flex-shrink: 0; }
+.lightbox-info h3 { font-family: var(--font-serif); font-size: var(--text-xl); margin-bottom: var(--space-md); }
+.lightbox-info p { font-size: var(--text-sm); color: rgba(255,255,255,0.75); margin-bottom: var(--space-sm); line-height: 1.6; }
+.lightbox-info .label { font-size: var(--text-xs); color: var(--color-accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--space-xs); }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.15); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition-fast); z-index: 2001;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.3); }
+.lightbox-nav svg { width: 24px; height: 24px; }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px; border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.15); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition-fast); z-index: 2001;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.3); }
+.lightbox-close svg { width: 20px; height: 20px; }
+/* 小白讲解：图片加载时的旋转动画，让用户知道"正在加载"而不是卡死了 */
+.lightbox-loader {
+  width: 48px; height: 48px;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.lightbox-loading-text { color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 16px; }
+
+/* ---------- 视频页面 ---------- */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: var(--space-xl); }
+.video-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--color-surface); box-shadow: var(--card-shadow);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.video-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
+.video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.video-cover {
+  position: absolute; inset: 0; cursor: pointer;
+  background-size: cover; background-position: center;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity var(--transition-base);
+}
+.video-cover::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.35); transition: background var(--transition-base); }
+.video-card:hover .video-cover::after { background: rgba(0,0,0,0.2); }
+.video-play-btn {
+  position: relative; z-index: 1;
+  width: 64px; height: 64px; border-radius: var(--radius-full);
+  background: var(--color-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--transition-base);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.video-play-btn:hover { transform: scale(1.1); }
+.video-play-btn svg { width: 28px; height: 28px; fill: currentColor; margin-left: 3px; }
+.video-info { padding: var(--space-lg); }
+.video-info h3 { font-family: var(--font-serif); font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+.video-tag {
+  display: inline-block; padding: 4px 12px; font-size: var(--text-xs);
+  background: var(--color-bg-alt); color: var(--color-accent);
+  border-radius: var(--radius-full); letter-spacing: 0.04em;
+}
+
+/* ---------- 关于页面 ---------- */
+.about-hero { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--space-3xl); align-items: start; }
+/* 肖像图片容器（Apple 风格：去掉金色边框装饰，靠圆角和阴影体现层次） */
+.about-portrait-wrap { position: relative; }
+.about-portrait { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--card-shadow-hover); transition: transform var(--transition-slow); }
+.about-portrait:hover { transform: scale(1.02); }
+.about-intro h1 { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 600; letter-spacing: -0.03em; margin-bottom: var(--space-sm); }
+.about-intro .subtitle { font-size: var(--text-lg); color: var(--color-accent); margin-bottom: var(--space-xl); }
+.about-intro p { font-size: var(--text-base); color: var(--color-text-secondary); margin-bottom: var(--space-lg); line-height: 1.8; }
+
+/* 引文区块（Apple 风格：浅灰底 + 大圆角，去掉金色左边框，引号装饰改极淡） */
+.quote-block {
+  position: relative; padding: var(--space-2xl) var(--space-3xl) var(--space-2xl) var(--space-4xl);
+  margin: var(--space-3xl) 0; background: var(--color-bg-alt);
+  border-radius: var(--radius-xl);
+}
+.quote-block::before {
+  content: '\201C'; position: absolute; top: -10px; left: 16px;
+  font-family: Georgia, serif; font-size: 5rem; line-height: 1;
+  color: var(--color-text); opacity: 0.06;
+}
+.quote-block blockquote { font-family: var(--font-serif); font-size: var(--text-lg); font-style: italic; line-height: 1.8; color: var(--color-text); position: relative; z-index: 1; }
+.quote-block cite { display: block; margin-top: var(--space-md); font-size: var(--text-sm); font-style: normal; color: var(--color-text-muted); }
+
+.info-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-xl); }
+.info-card { padding: var(--space-xl); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); }
+.info-card h3 { font-family: var(--font-serif); font-size: var(--text-lg); margin-bottom: var(--space-md); color: var(--color-accent); }
+.info-card p, .info-card li { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.8; }
+.info-card ul li { padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-border); }
+.info-card ul li:last-child { border-bottom: none; }
+
+/* ---------- CV 简历区块 ---------- */
+/* 小白讲解：CV 用经典的"年份-内容"两栏布局，左对齐年份，右侧内容，
+   这是艺术家简历的标准格式，看起来专业又清晰 */
+.cv-container { max-width: 900px; margin: 0 auto; }
+.cv-category { margin-bottom: var(--space-3xl); }
+.cv-category:last-child { margin-bottom: 0; }
+.cv-category-title {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600;
+  color: var(--color-text); margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border);
+  display: inline-block; letter-spacing: -0.01em;
+}
+.cv-item {
+  display: grid; grid-template-columns: 100px 1fr; gap: var(--space-xl);
+  padding: var(--space-md) 0; border-bottom: 1px solid var(--color-border);
+  align-items: start;
+}
+.cv-item:last-child { border-bottom: none; }
+.cv-year {
+  font-family: var(--font-display); font-size: var(--text-base); font-weight: 600;
+  color: var(--color-text); letter-spacing: 0.02em;
+}
+.cv-content { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.8; }
+
+/* ---------- 工作室展示区块 ---------- */
+.studio-wrap { max-width: 1100px; margin: 0 auto; }
+.studio-description {
+  font-family: var(--font-body); font-size: var(--text-lg); line-height: 1.8;
+  color: var(--color-text-secondary); margin-bottom: var(--space-3xl);
+  padding: var(--space-2xl) var(--space-3xl); background: var(--color-bg-alt);
+  border-radius: var(--radius-xl);
+  font-style: italic; position: relative;
+}
+.studio-description::before {
+  content: '\201C'; position: absolute; top: -10px; left: 16px;
+  font-family: Georgia, serif; font-size: 5rem; line-height: 1;
+  color: var(--color-text); opacity: 0.06;
+}
+/* 工作室照片网格：响应式，从3列降到1列 */
+.studio-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+.studio-photo {
+  position: relative; aspect-ratio: 4/3; overflow: hidden;
+  border-radius: var(--radius-lg); box-shadow: var(--card-shadow);
+  cursor: pointer; transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: linear-gradient(110deg, var(--color-bg-alt) 30%, var(--color-border) 50%, var(--color-bg-alt) 70%);
+  background-size: 200% 100%; animation: skeletonShimmer 1.5s infinite linear;
+}
+.studio-photo:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.studio-photo img {
+  width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transition: transform var(--transition-slow), opacity 0.4s ease;
+}
+.studio-photo img.loaded { opacity: 1; }
+.studio-photo:hover img.loaded { transform: scale(1.05); }
+
+/* 工作室照片空状态：还没有上传图片时的友好提示 */
+.studio-empty {
+  grid-column: 1 / -1; text-align: center; padding: var(--space-4xl) var(--space-xl);
+  color: var(--color-text-muted); font-style: italic;
+  background: var(--color-bg-alt); border-radius: var(--radius-xl);
+  border: 2px dashed var(--color-border);
+}
+
+/* ---------- 打印 PDF 时的样式 ---------- */
+/* 小白讲解：用户点"下载完整CV"按钮会触发浏览器的打印功能（可选择"另存为PDF"）。
+   @media print 里的样式只在打印时生效，会隐藏导航栏、其他页面，只显示CV内容 */
+@media print {
+  .navbar, .nav-mobile-menu, .footer, .scroll-indicator, .hero { display: none !important; }
+  .page { display: none !important; }
+  #page-about { display: block !important; padding-top: 0 !important; }
+  /* 打印时只显示 CV section，隐藏关于页面的其他部分 */
+  #page-about > .container,
+  #page-about > section:not(#cv-section) { display: none !important; }
+  #cv-section { padding: 0 !important; }
+  .cv-container { max-width: 100% !important; }
+  .cv-item { page-break-inside: avoid; }
+  body { background: #fff !important; color: #000 !important; }
+  .cv-year, .cv-content, .cv-category-title { color: #000 !important; }
+  #cv-print-btn { display: none !important; }
+  /* 打印时显示 CV 标题在每页顶部 */
+  #site-about-cv-title { font-size: 24pt; margin-bottom: 20pt; }
+}
+
+/* ---------- 时间轴 ---------- */
+.timeline { position: relative; padding-left: var(--space-3xl); }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--color-border); }
+.timeline-item { position: relative; margin-bottom: var(--space-2xl); padding-left: var(--space-xl); }
+.timeline-dot {
+  position: absolute; left: calc(-1 * var(--space-3xl) + 8px); top: 6px;
+  width: 16px; height: 16px; border-radius: var(--radius-full);
+  background: var(--color-accent); border: 3px solid var(--color-bg); z-index: 1;
+}
+.timeline-year { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.02em; color: var(--color-accent); margin-bottom: var(--space-sm); min-height: 1.5em; }
+.timeline-content { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-lg) var(--space-xl); box-shadow: var(--card-shadow); }
+.timeline-content h4 { font-family: var(--font-serif); font-size: var(--text-base); margin-bottom: var(--space-xs); }
+.timeline-content p { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.6; }
+.award-tag {
+  display: inline-block; padding: 4px 12px; font-size: var(--text-xs);
+  background: var(--color-accent); color: #fff;
+  border-radius: var(--radius-full); margin-top: var(--space-sm); letter-spacing: 0.04em;
+}
+
+/* ---------- 联系页面 ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-xl); }
+.contact-card {
+  text-align: center; padding: var(--space-2xl);
+  background: var(--color-surface); border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow); transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.contact-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.contact-card .icon { width: 48px; height: 48px; margin: 0 auto var(--space-md); color: var(--color-accent); }
+.contact-card h3 { font-family: var(--font-serif); font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+.contact-card p { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-md); }
+.qr-code { width: 160px; height: 160px; margin: var(--space-md) auto; background: var(--color-bg-alt); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
+
+/* ---------- 语言选择卡片 ---------- */
+/* 小白讲解：语言选择页用到的卡片网格，每张卡片代表一种语言。
+   卡片点击后会高亮（金色边框）表示当前选中。 */
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.language-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+.language-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--color-accent);
+}
+.language-card.active {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(0,122,255,0.06), rgba(0,122,255,0.02));
+  box-shadow: 0 4px 20px rgba(0,122,255,0.12);
+}
+.language-card.active::before {
+  content: '✓';
+  position: absolute; top: 8px; right: 12px;
+  color: var(--color-accent); font-weight: 700; font-size: 1.2rem;
+}
+.language-card .lang-flag { font-size: 2.4rem; margin-bottom: var(--space-sm); }
+.language-card .lang-name-cn { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; margin-bottom: 2px; }
+.language-card .lang-name-en { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.05em; }
+.language-card .lang-status {
+  margin-top: var(--space-sm); font-size: var(--text-xs);
+  color: var(--color-text-muted); font-style: italic;
+}
+.language-card.translated .lang-status { color: var(--color-accent); }
+@media (max-width: 600px) {
+  .language-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+  .language-card { padding: var(--space-lg) var(--space-md); }
+  .language-card .lang-flag { font-size: 2rem; }
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer { padding: var(--space-2xl) 0; border-top: 1px solid var(--color-border); margin-top: var(--space-4xl); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); }
+.footer-copy { font-size: var(--text-xs); color: var(--color-text-muted); }
+.footer-links { display: flex; gap: var(--space-md); }
+.footer-link { font-size: var(--text-xs); color: var(--color-text-muted); cursor: pointer; transition: color var(--transition-fast); }
+.footer-link:hover { color: var(--color-accent); }
+
+/* ---------- 回到顶部 ---------- */
+.back-to-top {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: var(--radius-full);
+  background: var(--color-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: all var(--transition-base);
+  z-index: 900; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+.back-to-top svg { width: 20px; height: 20px; }
+
+/* ---------- 收藏浮标 ---------- */
+.fav-float { position: fixed; bottom: 80px; right: 24px; z-index: 900; }
+.fav-float-btn {
+  width: 44px; height: 44px; border-radius: var(--radius-full);
+  background: var(--color-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: all var(--transition-base);
+}
+.fav-float-btn:hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+.fav-float-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* ---------- 滚动渐显 ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ---------- 空状态 ---------- */
+.empty-state { text-align: center; padding: var(--space-4xl); color: var(--color-text-muted); }
+.empty-state svg { width: 48px; height: 48px; margin: 0 auto var(--space-md); opacity: 0.3; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1200px) {
+  :root { --masonry-columns: 2; }
+  .about-hero { grid-template-columns: 1fr 1.2fr; gap: var(--space-2xl); }
+  .lightbox-info { width: 240px; }
+}
+@media (max-width: 768px) {
+  :root { --masonry-columns: 2; --masonry-gap: 10px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .hero-subtitle { font-size: var(--text-base); }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn { width: 100%; max-width: 280px; }
+  .section { padding: var(--space-3xl) 0; }
+  .filter-bar { justify-content: flex-start; }
+  .search-box { margin-left: 0; width: 100%; order: 10; }
+  .search-box input, .search-box input:focus { width: 100%; }
+  .about-hero { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .about-portrait-wrap { max-width: 300px; margin: 0 auto; }
+  .exhibition-preview { flex-direction: column; padding: var(--space-xl); text-align: center; }
+  .lightbox-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+  .lightbox-info { width: 100%; padding: var(--space-md); }
+  .lightbox-image-wrapper { max-height: 60vh; }
+  .video-grid { grid-template-columns: 1fr; }
+  .info-cards { grid-template-columns: 1fr; }
+  .timeline { padding-left: var(--space-2xl); }
+  .timeline-dot { left: calc(-1 * var(--space-2xl) + 8px); }
+  .quote-block { padding: var(--space-xl) var(--space-lg); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  :root { --masonry-columns: 1; }
+  .container, .container-wide { padding: 0 var(--space-md); }
+  .navbar-inner { padding: 0 var(--space-md); }
+  .section-title { font-size: var(--text-xl); }
+  .filter-btn { padding: 8px 16px; font-size: var(--text-xs); }
+  /* 移动端按钮容器间距略小，适配窄屏 */
+  #works-filter-buttons, #videos-filter-buttons { gap: 8px 12px; }
+  .featured-works { grid-template-columns: 1fr; }
+}
+@media (min-width: 1600px) {
+  :root { --masonry-columns: 4; }
+  .container-wide { max-width: 1600px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     导航栏
+     ============================================================ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-logo-wrap">
+      <div class="nav-logo" data-page="home">吴谦</div>
+      <button class="theme-toggle" aria-label="切换夜间模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-page="home">首页</button>
+      <button class="nav-link" data-page="works">作品集</button>
+      <button class="nav-link" data-page="videos">视频</button>
+      <button class="nav-link" data-page="about">关于</button>
+      <button class="nav-link" data-page="timeline">展览</button>
+      <button class="nav-link" data-page="contact">联系</button>
+      <button class="nav-link" data-page="language">语言</button>
+    </div>
+    <button class="nav-hamburger" aria-label="菜单"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile-menu">
+  <button class="nav-link active" data-page="home">首页</button>
+  <button class="nav-link" data-page="works">作品集</button>
+  <button class="nav-link" data-page="videos">视频</button>
+  <button class="nav-link" data-page="about">关于</button>
+  <button class="nav-link" data-page="timeline">展览</button>
+  <button class="nav-link" data-page="contact">联系</button>
+  <button class="nav-link" data-page="language">语言</button>
+</div>
+
+<!-- ============================================================
+     首页
+     ============================================================ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" id="site-hero-name">吴谦</h1>
+      <p class="hero-subtitle" id="site-hero-subtitle">色彩浓烈，构图饱满——以故事为画笔，以信仰为颜料，在现实与精神之间自由穿行</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-page="works">进入作品集</button>
+        <button class="btn btn-outline" data-page="about">关于艺术家</button>
+        <button class="btn btn-outline" data-page="videos">观看视频</button>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-home-latest-label">Latest Works</div>
+        <h2 class="section-title" id="site-home-latest-title">最新作品</h2>
+        <p class="section-desc" id="site-home-latest-desc">色彩浓烈、构图饱满，每一幅作品都是一段精神的独白</p>
+      </div>
+      <div class="featured-works" id="featured-works-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="exhibition-preview reveal">
+        <img id="site-exh-image" src="" alt="展览照片" loading="lazy" style="display:none; width:200px; height:140px; object-fit:cover; border-radius:var(--radius-lg); flex-shrink:0;">
+        <div class="exhibition-preview-text">
+          <div class="exhibition-date" id="site-exh-date">2026.02</div>
+          <h3 id="site-exh-title">厦门沙坡尾展览空间</h3>
+          <p id="site-exh-desc">吴谦工作室连接纽约与厦门两地，在跨文化对话中持续探索"东西遇合"的艺术语言</p>
+        </div>
+        <button class="btn btn-outline-dark" data-page="timeline" id="site-home-exh-btn">查看展览时间线</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     作品集页面
+     ============================================================ -->
+<div class="page" id="page-works">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl); text-align: center;">
+    <div class="section-label reveal" id="site-works-label">Portfolio</div>
+    <h1 class="reveal" id="site-works-title" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-md);">作品集</h1>
+    <p class="reveal" id="site-works-desc" style="color: var(--color-text-secondary); max-width: 500px; margin: 0 auto;">像在画廊中漫步——每一件作品都有它的故事</p>
+  </div>
+
+  <div class="container">
+    <div class="filter-bar reveal">
+      <!-- 作品分类下拉框（默认"全部"） -->
+      <select id="works-category-select" class="filter-select"></select>
+      <!-- 作品系列下拉框（分类为"全部"时禁用；选具体分类后显示该分类下的系列） -->
+      <select id="works-series-select" class="filter-select" disabled></select>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="搜索作品...">
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide" style="padding-bottom: var(--space-4xl);">
+    <div class="masonry" id="works-masonry"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     视频页面
+     ============================================================ -->
+<div class="page" id="page-videos">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl); text-align: center;">
+    <div class="section-label reveal" id="site-videos-label">Videos</div>
+    <h1 class="reveal" id="site-videos-title" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-md);">视频展厅</h1>
+    <p class="reveal" id="site-videos-desc" style="color: var(--color-text-secondary); max-width: 500px; margin: 0 auto;">图片是结果，视频是过程——让作品活起来</p>
+  </div>
+
+  <div class="container">
+    <div class="filter-bar reveal">
+      <div id="videos-filter-buttons"></div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom: var(--space-4xl);">
+    <div class="video-grid" id="video-grid"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     关于页面
+     ============================================================ -->
+<div class="page" id="page-about">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl);">
+    <div class="about-hero">
+      <div class="about-portrait-wrap reveal">
+        <img class="about-portrait" id="site-about-portrait" src="images/works/work-05.jpg" alt="吴谦">
+      </div>
+      <div class="about-intro reveal">
+        <h1 id="site-about-name">吴谦</h1>
+        <div class="subtitle" id="site-about-subtitle">青年艺术家 · 油画</div>
+        <div id="site-about-bio">
+        <p>1990年10月出生于福建厦门（翔安区），现工作生活于厦门。2015年毕业于贵州师范大学油画专业，获本科学位。</p>
+        <p>大学期间深受苗族、布依族等少数民族文化的浓烈色彩与神秘图腾感染，这直接影响了他的毕业创作《魂》系列。毕业后经历职业迷茫期，曾担任代课老师、开办绘画培训班，但始终坚持创作。</p>
+        <p>2016年作品在上海首次售出，此后陆续参加国内外展览。2022年华为公司一次性购得其40余幅作品，总价超过100万元，成为其艺术生涯的关键转折点，从此成为全职画家。</p>
+        <p>2026年2月，与朋友在厦门沙坡尾共同创立展览空间，为本地与外地年轻艺术家搭建交流平台。</p>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-sm" data-page="contact" id="site-about-contact-btn">联系我</button>
+          <button class="btn btn-outline-dark btn-sm" data-page="timeline" id="site-about-timeline-btn">展览经历</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-about-philosophy-label">Artistic Philosophy</div>
+        <h2 class="section-title" id="site-about-philosophy-title">艺术理念</h2>
+      </div>
+      <div class="quote-block reveal">
+        <blockquote id="site-about-quote">对于绘画，我是从心底热爱的，我不会平白无故地去画，一定要有故事才能去讲述，才能打动别人。</blockquote>
+        <cite id="site-about-quote-author">—— 吴谦</cite>
+      </div>
+      <div class="info-cards" id="site-philosophy-cards"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-about-background-label">Background</div>
+        <h2 class="section-title" id="site-about-background-title">学历与经历</h2>
+      </div>
+      <div class="info-cards" id="site-background-cards"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-about-recognition-label">Recognition</div>
+        <h2 class="section-title" id="site-about-recognition-title">媒体与评价</h2>
+      </div>
+      <div class="quote-block reveal">
+        <blockquote id="site-recognition-quote">《魂》系列是思想精髓的出窍，时间文化的记录。</blockquote>
+        <cite id="site-recognition-quote-author">—— 艺术评论家 袁洪业</cite>
+      </div>
+      <div class="info-cards" id="site-recognition-cards"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       艺术家CV/简历 section
+       小白讲解：这个区块显示「下载完整CV」或「查看完整CV」按钮。
+         - 如果艺术家上传了 PDF/Word 文件，显示下载按钮，点击直接下载
+         - 如果艺术家填了网盘地址，显示查看按钮，点击跳转到网盘
+         - 如果都没有，这个区块会隐藏（由 renderCV 函数控制）
+       数据来源：site.json 的 about.cv 字段（file/fileName/externalUrl）。
+       ============================================================ -->
+  <section class="section" style="padding-top: 0; display: none;" id="cv-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-about-cv-label">Curriculum Vitae</div>
+        <h2 class="section-title" id="site-about-cv-title">艺术家简历</h2>
+        <div style="margin-top: var(--space-md);" id="cv-btn-container">
+          <!-- 下载/查看按钮由 renderCV 函数动态生成 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       工作室/创作过程展示 section
+       小白讲解：这个区块展示艺术家的工作室照片和创作描述。
+         让访客了解艺术家的创作环境和过程。
+       数据来源：site.json 的 about.studio 字段。
+       ============================================================ -->
+  <section class="section" style="padding-top: 0;" id="studio-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-about-studio-label">Studio</div>
+        <h2 class="section-title" id="site-about-studio-title">工作室与创作</h2>
+      </div>
+      <div class="studio-wrap">
+        <div class="studio-description reveal" id="site-about-studio-desc">
+          <!-- 工作室描述由 JS 动态渲染 -->
+        </div>
+        <div class="studio-grid" id="studio-grid">
+          <!-- 工作室照片由 JS 动态渲染 -->
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     展览时间线页面
+     ============================================================ -->
+<div class="page" id="page-timeline">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl); text-align: center;">
+    <div class="section-label reveal" id="site-timeline-label">Exhibitions</div>
+    <h1 class="reveal" id="site-timeline-title" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-md);">展览时间线</h1>
+    <p class="reveal" id="site-timeline-desc" style="color: var(--color-text-secondary); max-width: 500px; margin: 0 auto;">从学院到国际——一条艺术成长之路</p>
+  </div>
+
+  <!-- 当前展览大图轮播区（小白讲解：展示时间线第 1 条展览的所有图片，手机端可左右滑动） -->
+  <div class="container" id="exhibition-hero-wrap" style="display:none; padding-bottom: var(--space-2xl);">
+    <div class="exhibition-hero reveal" style="background: var(--color-bg-alt); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg);">
+      <!-- 轮播容器：横向滑动 + scroll-snap 让滑动停在每一张 -->
+      <div class="exhibition-carousel" id="exhibition-carousel"></div>
+      <div style="padding: var(--space-xl) var(--space-2xl); text-align: center;">
+        <div class="exhibition-date" id="site-exh-hero-date"></div>
+        <h3 id="site-exh-hero-title" style="font-family: var(--font-display); font-size: var(--text-xl); margin: var(--space-sm) 0;"></h3>
+        <p id="site-exh-hero-desc" style="color: var(--color-text-secondary); max-width: 700px; margin: 0 auto;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="timeline" id="timeline-container"></div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-timeline-awards-label">Awards</div>
+        <h2 class="section-title" id="site-timeline-awards-title">获奖记录</h2>
+      </div>
+      <div class="info-cards" id="site-awards-cards"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     联系页面
+     ============================================================ -->
+<div class="page" id="page-contact">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl); text-align: center;">
+    <div class="section-label reveal" id="site-contact-label">Contact</div>
+    <h1 class="reveal" id="site-contact-title" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-md);">联系</h1>
+    <p class="reveal" id="site-contact-desc" style="color: var(--color-text-secondary); max-width: 500px; margin: 0 auto;">网站最终目的是连接现实世界</p>
+  </div>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="contact-grid" id="site-contact-grid">
+        <!-- 由 JS 根据 site.json 的 contact.channels 动态渲染，最多 4 张卡片 -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" id="site-contact-collaboration-label">Collaboration</div>
+        <h2 class="section-title" id="site-contact-collaboration-title">商业合作</h2>
+        <p class="section-desc" id="site-collaboration-desc">欢迎各类合作洽谈</p>
+      </div>
+      <div class="info-cards" id="site-collaboration-cards"></div>
+      <div class="quote-block reveal">
+        <blockquote id="site-collaboration-quote">只要能够解决温饱，画画一辈子都不要放弃。</blockquote>
+        <cite id="site-collaboration-quote-author">—— 吴谦</cite>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     语言选择页
+     小白讲解：这是主站最后一个功能模块。外国访客点击导航栏的"语言"
+     按钮进入此页面，可以选择 6 种主流外语浏览网站。默认显示中文，
+     选择其他语言后，网站所有文字（页面文案、作品描述、视频标题、
+     展览记录等）会切换成对应语言的译文（由管理工具的 AI 翻译预先生成）。
+     选择会保存在浏览器本地（localStorage），下次访问自动应用。
+     ============================================================ -->
+<div class="page" id="page-language">
+  <div class="container" style="padding-top: var(--space-4xl); padding-bottom: var(--space-2xl); text-align: center;">
+    <div class="section-label reveal">Language</div>
+    <h1 class="reveal" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-md);">语言设置</h1>
+    <p class="reveal" style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">选择您偏好的语言浏览本网站。译文由 AI 自动生成，如有不尽之处敬请谅解。</p>
+  </div>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <!-- 语言卡片网格：6 种主流外语 + 默认中文，共 7 张卡 -->
+      <div class="language-grid" id="language-grid"></div>
+
+      <!-- 提示信息 -->
+      <p class="reveal" style="text-align: center; color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-2xl);">
+        💡 选择语言后，网站所有文字会自动切换为对应译文。如需切回中文，点击下方按钮即可。
+      </p>
+      <div style="text-align: center; margin-top: var(--space-md);">
+        <button class="btn btn-outline-dark btn-sm" id="reset-lang-btn">↩ 恢复中文</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     灯箱
+     ============================================================ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" aria-label="上一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="lightbox-content">
+    <div class="lightbox-image-wrapper"></div>
+    <div class="lightbox-info"></div>
+  </div>
+  <button class="lightbox-nav lightbox-next" aria-label="下一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</div>
+
+<!-- ============================================================
+     联系浮标（仅作品集页显示）+ 回到顶部
+     ============================================================ -->
+<div class="fav-float" id="contact-float" style="display:none;">
+  <button class="fav-float-btn" aria-label="联系艺术家" data-page="contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<!-- 回到顶部 -->
+<button class="back-to-top" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy" id="site-footer-copy">© 2026 吴谦. All rights reserved.</div>
+      <div class="footer-links">
+        <span class="footer-link" data-page="about">关于</span>
+        <span class="footer-link" data-page="contact">联系</span>
+        <span class="footer-link" data-page="timeline">展览</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     所有 JavaScript 内联
+     ============================================================ -->
+<script>
+/**
+ * ============================================
+ * 数据层 — 从 data/ 目录下的 JSON 文件异步加载
+ * ============================================
+ * 本文件不再保存任何作品/视频/时间线数据，全部从外部 JSON 读取。
+ * 新增或修改作品时，只需编辑 data/works.json，无需改动本 HTML。
+ *
+ * 三个全局变量：先声明为空数组，由 loadData() 在页面加载时填充。
+ * worksData    -> 来自 data/works.json    （作品集数据）
+ * videosData   -> 来自 data/videos.json   （视频数据）
+ * timelineData -> 来自 data/timeline.json （展览时间线数据）
+ */
+let worksData = [];
+let videosData = [];
+let timelineData = [];
+let siteData = {};
+
+/* ============================================================
+ * 多语言（i18n）全局变量
+ * 小白讲解：为了让外国访客能切换语言浏览网站，我们保存一份"原始中文数据"，
+ *   切换语言时从原始数据恢复一份，再把对应语言的译文覆盖上去，然后重新渲染。
+ *   这样原始数据不会被污染，切回中文时也是干净的。
+ * ============================================================ */
+let rawSiteData = {};       // 原始 site 数据（中文，深拷贝自首次加载的 siteData）
+let rawWorksData = [];      // 原始作品数据
+let rawVideosData = [];     // 原始视频数据
+let rawTimelineData = [];   // 原始时间线数据
+let translations = {};      // 所有语言的译文，从 siteData.translations 提取
+let currentLang = 'zh';     // 当前显示语言，默认中文
+
+/**
+ * 异步加载所有 JSON 数据文件
+ * 三个文件并行请求（Promise.all），全部成功后才返回 true。
+ * 小白讲解：fetch 就像"去 data/ 文件夹拿文件"，拿到后转成 JS 对象存进上面的变量。
+ *
+ * @returns {Promise<boolean>} true 表示加载成功，false 表示失败（失败时已弹出提示）
+ */
+async function loadData() {
+  try {
+    // 并行请求三个 JSON 文件，比一个个请求更快
+    // 小白讲解：URL 后面加 ?t=时间戳 是为了"骗过浏览器缓存"。
+    //   每次刷新页面，时间戳都不一样，浏览器就会以为这是新网址，
+    //   乖乖去服务器拿最新的 JSON，不会用昨天缓存的旧文件。
+    //   这样在管理工具里改了作品/网站设置，刷新主网站立刻能看到。
+    const cacheBuster = '?t=' + Date.now();
+    const [worksRes, videosRes, timelineRes, siteRes] = await Promise.all([
+      fetch('data/works.json' + cacheBuster),
+      fetch('data/videos.json' + cacheBuster),
+      fetch('data/timeline.json' + cacheBuster),
+      fetch('data/site.json' + cacheBuster)
+    ]);
+
+    // 检查每个请求是否成功（HTTP 状态码 200-299 表示成功）
+    if (!worksRes.ok)    throw new Error(`works.json 加载失败（HTTP ${worksRes.status}）`);
+    if (!videosRes.ok)   throw new Error(`videos.json 加载失败（HTTP ${videosRes.status}）`);
+    if (!timelineRes.ok) throw new Error(`timeline.json 加载失败（HTTP ${timelineRes.status}）`);
+
+    // 解析 JSON，兼容 { "works": [...] } 和 [...] 两种写法
+    const worksJson    = await worksRes.json();
+    worksData    = Array.isArray(worksJson)    ? worksJson    : (worksJson.works || []);
+
+    const videosJson   = await videosRes.json();
+    videosData   = Array.isArray(videosJson)   ? videosJson   : (videosJson.videos || []);
+
+    const timelineJson = await timelineRes.json();
+    timelineData = Array.isArray(timelineJson) ? timelineJson : (timelineJson.timeline || []);
+    // 按 updatedAt 降序排序：最新编辑/置顶的展览排最前
+    // 小白讲解：updatedAt 是展览最后被编辑或置顶的时间，时间越新的排越前面。
+    //   没有 updatedAt 字段的旧数据排到最后（理论上管理工具已自动迁移补全了）。
+    timelineData = timelineData.slice().sort(function(a, b) {
+      return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    });
+
+    if (!siteRes.ok) console.warn('site.json 加载失败，使用默认值');
+    else siteData = await siteRes.json();
+
+    // ====== 多语言：保存原始数据 + 提取译文 + 读取语言偏好 ======
+    // 小白讲解：首次加载数据时，把"原始中文版本"深拷贝保存下来，
+    //   这样切换语言时可以从原始数据恢复，再用译文覆盖，不会污染原始数据。
+    rawSiteData = JSON.parse(JSON.stringify(siteData));
+    rawWorksData = worksData.map(function(w) { return JSON.parse(JSON.stringify(w)); });
+    rawVideosData = videosData.map(function(v) { return JSON.parse(JSON.stringify(v)); });
+    rawTimelineData = timelineData.map(function(t) { return JSON.parse(JSON.stringify(t)); });
+    // 提取译文（site.json 的 translations 字段存所有语言的译文）
+    translations = (siteData && siteData.translations) || {};
+    // 从浏览器本地存储读取上次选择的语言，默认中文
+    currentLang = localStorage.getItem('art-lang') || 'zh';
+
+    return true;
+  } catch (err) {
+    // 加载失败时打印到控制台，并在页面顶部显示友好提示
+    console.error('数据加载失败:', err);
+    showDataLoadError(err);
+    return false;
+  }
+}
+
+/**
+ * 安全转义 HTML 特殊字符
+ * 小白讲解：把用户填的文字里的 < > & " 等符号转成 HTML 实体，
+ *   防止这些符号破坏页面结构或被当成代码执行（XSS 防护）。
+ * @param {string} str - 要转义的文字
+ * @returns {string} 转义后的安全文字
+ */
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/**
+ * 渲染「标题+内容」型卡片列表到指定容器
+ * 小白讲解：把 [{title, content}, ...] 这样的数据，渲染成一张张 info-card 卡片。
+ *   用于：艺术理念、媒体与评价、商业合作 这几个区块。
+ * @param {string} containerId - 容器元素的 id
+ * @param {Array} items - 数据数组，每项形如 {title, content}
+ */
+function renderInfoCards(containerId, items) {
+  const el = document.getElementById(containerId);
+  if (!el || !Array.isArray(items)) return;
+  el.innerHTML = items.map(function(it) {
+    return '<div class="info-card reveal"><h3>' + escapeHtml(it.title) + '</h3><p>' + escapeHtml(it.content) + '</p></div>';
+  }).join('');
+}
+
+/**
+ * 渲染「标题+列表」型卡片列表到指定容器
+ * 小白讲解：把 [{title, items:[...]}, ...] 这样的数据，渲染成带 <ul><li> 列表的卡片。
+ *   用于：学历与经历、获奖记录 这几个区块。
+ * @param {string} containerId - 容器元素的 id
+ * @param {Array} items - 数据数组，每项形如 {title, items: [字符串数组]}
+ */
+function renderListCards(containerId, items) {
+  const el = document.getElementById(containerId);
+  if (!el || !Array.isArray(items)) return;
+  el.innerHTML = items.map(function(it) {
+    const lis = (it.items || []).map(function(i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('');
+    return '<div class="info-card reveal"><h3>' + escapeHtml(it.title) + '</h3><ul>' + lis + '</ul></div>';
+  }).join('');
+}
+
+/**
+ * 渲染艺术家 CV（简历）区块
+ * 小白讲解：CV 已改为文件下载/网盘跳转模式。
+ *   - 如果艺术家上传了 PDF/Word 文件，显示「下载完整CV」按钮，点击直接下载
+ *   - 如果艺术家填了网盘地址，显示「查看完整CV」按钮，点击跳转到网盘
+ *   - 如果都没有，隐藏整个 CV section
+ * @param {Object} cv - CV 数据，含 file（文件路径）、fileName（文件名）、externalUrl（网盘地址）
+ */
+function renderCV(cv) {
+  const section = document.getElementById('cv-section');
+  if (!section) return;
+
+  // 检查是否有文件或网盘地址
+  const hasFile = cv && cv.file;
+  const hasUrl = cv && cv.externalUrl;
+
+  // 如果都没有，隐藏整个 CV section
+  if (!hasFile && !hasUrl) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = '';
+
+  // 渲染下载/查看按钮
+  const btnContainer = document.getElementById('cv-btn-container');
+  if (!btnContainer) return;
+
+  if (hasFile) {
+    // 有文件：显示下载按钮，点击下载文件
+    // 小白讲解：用 <a> 标签的 download 属性，浏览器会下载而不是跳转
+    //   download 属性的值是下载后的文件名（用原始文件名，没有就用 cv.pdf）
+    const fileName = cv.fileName || 'CV.pdf';
+    btnContainer.innerHTML = '<a class="btn btn-outline-dark btn-sm" href="' + escapeHtml(cv.file) + '" download="' + escapeHtml(fileName) + '" target="_blank" rel="noopener">📄 下载完整CV (' + escapeHtml(fileName) + ')</a>';
+  } else if (hasUrl) {
+    // 只有网盘地址：显示查看按钮，点击跳转
+    // 小白讲解：target="_blank" 在新标签页打开，rel="noopener" 防止安全风险
+    btnContainer.innerHTML = '<a class="btn btn-outline-dark btn-sm" href="' + escapeHtml(cv.externalUrl) + '" target="_blank" rel="noopener">📄 查看完整CV</a>';
+  }
+}
+
+/**
+ * 渲染工作室展示区块
+ * 小白讲解：工作室区块包含一段创作描述文字 + 多张工作室照片。
+ *   照片用网格布局展示，点击可以放大查看（用现有的 lightbox）。
+ *   如果还没有上传照片，显示一个友好的空状态提示。
+ * @param {Object} studio - 工作室数据，含 description（字符串）和 images（数组）
+ */
+function renderStudio(studio) {
+  const descEl = document.getElementById('site-about-studio-desc');
+  const gridEl = document.getElementById('studio-grid');
+
+  // 渲染描述文字
+  if (descEl) {
+    if (studio && studio.description) {
+      descEl.textContent = studio.description;
+      descEl.style.display = '';
+    } else {
+      descEl.style.display = 'none';
+    }
+  }
+
+  // 渲染照片网格
+  if (!gridEl) return;
+  if (!studio || !Array.isArray(studio.images) || studio.images.length === 0) {
+    // 没有照片时显示空状态提示
+    gridEl.innerHTML = '<div class="studio-empty">工作室照片即将上线，敬请期待 📷</div>';
+    return;
+  }
+
+  // 渲染每张照片
+  // 小白讲解：loading="lazy" 让浏览器在照片进入可视区域时才加载，省流量
+  //   onload 事件在照片加载完成后添加 loaded 类，触发淡入动画
+  gridEl.innerHTML = studio.images.map(function(imgSrc, idx) {
+    return '<div class="studio-photo" onclick="openLightbox(' + idx + ', ' + JSON.stringify(studio.images).replace(/"/g, '&quot;') + ')">' +
+           '<img src="' + escapeHtml(imgSrc) + '" alt="工作室照片 ' + (idx + 1) + '" loading="lazy" onload="this.classList.add(\'loaded\')" onerror="this.parentElement.style.display=\'none\'">' +
+           '</div>';
+  }).join('');
+}
+
+/**
+ * 打开 lightbox 查看大图
+ * 小白讲解：点击工作室照片时，把照片放大显示在屏幕中间。
+ *   这里复用现有的 lightbox 逻辑（如果有的话），没有就简单地用新窗口打开。
+ * @param {number} idx - 当前点击的照片索引
+ * @param {string[]} images - 所有照片路径数组
+ */
+function openLightbox(idx, images) {
+  // 查找页面上是否已有 lightbox 元素（作品集可能用同一个）
+  let lightbox = document.getElementById('studio-lightbox');
+  if (!lightbox) {
+    // 没有就创建一个
+    lightbox = document.createElement('div');
+    lightbox.id = 'studio-lightbox';
+    lightbox.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+    lightbox.onclick = function() { lightbox.style.display = 'none'; };
+    document.body.appendChild(lightbox);
+  }
+  lightbox.innerHTML = '<img src="' + escapeHtml(images[idx]) + '" style="max-width:90%;max-height:90%;object-fit:contain;" alt="工作室大图">';
+  lightbox.style.display = 'flex';
+}
+
+/**
+ * 安全填充文本到指定 id 的元素
+ * 小白讲解：如果 id 存在且 value 有内容，就把文字填进去；不存在就不做事，不会报错。
+ * @param {string} id - 目标元素的 id
+ * @param {string} value - 要填充的文字
+ */
+function fillText(id, value) {
+  if (!id || !value) return;
+  var el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+/**
+ * 渲染过滤按钮列表
+ * 小白讲解：根据分类数组，动态生成过滤按钮，第一个默认激活（高亮）。
+ *   用于作品集和视频页面的分类过滤按钮，这样管理员在管理工具里增删分类后，主站刷新就能看到新按钮。
+ * @param {string} containerId - 按钮容器的 id（如 'works-filter-buttons'）
+ * @param {string[]} categories - 分类名称数组（如 ['全部', '油画', '素描']）
+ * @param {string} attrName - 按钮的 data 属性名（'data-category' 或 'data-video-category'）
+ */
+function renderFilterButtons(containerId, categories, attrName) {
+  var container = document.getElementById(containerId);
+  if (!container || !categories || !categories.length) return;
+  container.innerHTML = '';
+  categories.forEach(function(cat, idx) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (idx === 0 ? ' active' : '');
+    btn.setAttribute(attrName, cat);
+    btn.textContent = cat;
+    container.appendChild(btn);
+  });
+}
+
+/**
+ * 渲染作品分类下拉框
+ * 小白讲解：主站作品页的分类下拉框选项来自 site.json，切换语言时由 applyLanguageAndRender 重新渲染。
+ * @param {string[]} categories - 分类数组（来自 site.json，包含"全部"）
+ */
+function renderWorksCategorySelect(categories) {
+  var select = document.getElementById('works-category-select');
+  if (!select || !categories || !categories.length) return;
+  select.innerHTML = '';
+  categories.forEach(function(cat) {
+    var opt = document.createElement('option');
+    opt.value = cat;
+    opt.textContent = cat;
+    select.appendChild(opt);
+  });
+  select.value = currentCategory;
+}
+
+/**
+ * 渲染作品系列下拉框（动态提取自作品数据）
+ * 小白讲解：系列选项不直接用 site.json，而是从当前作品数据里提取，
+ *   这样切换语言时，worksData 的 series 字段已被译文替换，下拉框选项自动跟着变。
+ *   规则：分类为"全部"时禁用下拉框；分类为具体分类时，显示"全部"+该分类下作品的所有系列（去重）。
+ */
+function renderWorksSeriesSelect() {
+  var select = document.getElementById('works-series-select');
+  if (!select) return;
+  select.innerHTML = '';
+
+  if (currentCategory === '全部') {
+    // 分类为"全部"时，禁用系列下拉框，只放一个"全部"占位
+    var opt = document.createElement('option');
+    opt.value = '全部';
+    opt.textContent = '全部';
+    select.appendChild(opt);
+    select.disabled = true;
+    currentSeries = '全部';
+    return;
+  }
+
+  // 从 worksData 提取该分类下所有作品的 series（去重、去空）
+  var seriesSet = [];
+  worksData.forEach(function(w) {
+    if (w.category === currentCategory && w.series && seriesSet.indexOf(w.series) === -1) {
+      seriesSet.push(w.series);
+    }
+  });
+
+  // 第一个固定为"全部"（表示不按系列筛选）
+  var allOpt = document.createElement('option');
+  allOpt.value = '全部';
+  allOpt.textContent = '全部';
+  select.appendChild(allOpt);
+
+  seriesSet.forEach(function(s) {
+    var opt = document.createElement('option');
+    opt.value = s;
+    opt.textContent = s;
+    select.appendChild(opt);
+  });
+
+  select.disabled = false;
+  // 切换分类后系列重置为"全部"（避免选了一个新分类下不存在的系列）
+  currentSeries = '全部';
+  select.value = '全部';
+}
+
+/* ============================================================
+ * 多语言（i18n）核心函数
+ * 小白讲解：这里实现语言切换的核心逻辑。
+ *   流程：从原始数据恢复 → 应用译文 → 重新渲染所有页面。
+ * ============================================================ */
+
+/**
+ * 切换网站显示语言
+ * 小白讲解：用户在语言页面点某种语言卡片时调用。会保存选择到 localStorage，
+ *   然后从原始数据恢复 → 应用译文 → 重新渲染所有页面内容。
+ * @param {string} lang - 语言代码（zh/en/fr/ru/es/ar/de）
+ */
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('art-lang', lang);   // 保存到浏览器，下次访问自动应用
+  applyLanguageAndRender();                 // 应用语言并重新渲染
+  updateLanguageCards();                    // 更新语言卡片激活状态
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang;
+  // 滚动到顶部，让用户立刻看到语言切换效果
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/**
+ * 应用当前语言并重新渲染所有页面内容
+ * 小白讲解：这是语言切换的核心。从原始数据（中文）恢复一份到工作变量，
+ *   如果当前语言非中文且有译文，就把对应字段替换成译文，然后重新渲染所有页面。
+ *   首次加载和切换语言时都会调用这个函数。
+ */
+function applyLanguageAndRender() {
+  // 1. 从原始数据深拷贝到工作变量（这样原始数据不会被污染）
+  siteData = JSON.parse(JSON.stringify(rawSiteData));
+  worksData = rawWorksData.map(function(w) { return JSON.parse(JSON.stringify(w)); });
+  videosData = rawVideosData.map(function(v) { return JSON.parse(JSON.stringify(v)); });
+  timelineData = rawTimelineData.map(function(t) { return JSON.parse(JSON.stringify(t)); });
+  // 重新按 updatedAt 降序排序（保持置顶逻辑）
+  timelineData = timelineData.slice().sort(function(a, b) {
+    return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+  });
+
+  // 2. 如果当前语言非中文且有译文，应用译文到工作变量
+  if (currentLang !== 'zh' && translations[currentLang]) {
+    var trans = translations[currentLang];
+    applyTranslationsToSite(trans);
+    applyTranslationsToWorks(trans);
+    applyTranslationsToVideos(trans);
+    applyTranslationsToTimeline(trans);
+  }
+
+  // 3. 重新渲染所有页面内容
+  applySiteSettings();
+  renderHome();
+  renderMasonry();
+  initWorksFilters();
+  renderVideos();
+  initVideoFilters();
+  renderTimeline();
+  renderExhibitionHero();
+  renderHomeExhibitionPreview();
+  // 切换语言时若灯箱正打开，刷新价格显示（价格会按新语言汇率换算）
+  var lb = document.getElementById('lightbox');
+  if (lb && lb.classList.contains('open') && typeof lightboxWorks !== 'undefined' && lightboxWorks.length > 0) {
+    renderLightboxContent();
+  }
+  // 重新触发滚动渐显动画
+  setTimeout(initReveal, 100);
+}
+
+/**
+ * 把译文应用到 siteData 的对应字段
+ * 小白讲解：site.json 包含很多字段（网站标题、hero、关于、联系等），
+ *   这里逐个字段检查是否有对应译文，有就替换。
+ * @param {Object} trans - 当前语言的译文字典，形如 {'site.title': '...', 'hero.name': '...'}
+ */
+function applyTranslationsToSite(trans) {
+  var s = siteData;
+  // site 基本信息
+  if (s.site) {
+    if (trans['site.title']) s.site.title = trans['site.title'];
+    if (trans['site.description']) s.site.description = trans['site.description'];
+    if (trans['site.navName']) s.site.navName = trans['site.navName'];
+  }
+  // hero 区域
+  if (s.hero) {
+    if (trans['hero.name']) s.hero.name = trans['hero.name'];
+    if (trans['hero.subtitle']) s.hero.subtitle = trans['hero.subtitle'];
+    if (s.hero.buttons) {
+      s.hero.buttons = s.hero.buttons.map(function(b, i) {
+        return trans['hero.buttons.' + i] || b;
+      });
+    }
+  }
+  // about 区域
+  if (s.about) {
+    if (trans['about.name']) s.about.name = trans['about.name'];
+    if (trans['about.subtitle']) s.about.subtitle = trans['about.subtitle'];
+    if (trans['about.quote']) s.about.quote = trans['about.quote'];
+    if (trans['about.quoteAuthor']) s.about.quoteAuthor = trans['about.quoteAuthor'];
+    if (s.about.bio) {
+      s.about.bio = s.about.bio.map(function(b, i) {
+        return trans['about.bio.' + i] || b;
+      });
+    }
+    if (s.about.philosophy) {
+      s.about.philosophy.forEach(function(p, i) {
+        if (trans['about.philosophy.' + i + '.title']) p.title = trans['about.philosophy.' + i + '.title'];
+        if (trans['about.philosophy.' + i + '.content']) p.content = trans['about.philosophy.' + i + '.content'];
+      });
+    }
+    if (s.about.background) {
+      s.about.background.forEach(function(b, i) {
+        if (trans['about.background.' + i + '.title']) b.title = trans['about.background.' + i + '.title'];
+        if (b.items) {
+          b.items = b.items.map(function(it, j) {
+            return trans['about.background.' + i + '.items.' + j] || it;
+          });
+        }
+      });
+    }
+    if (s.about.recognition) {
+      if (trans['about.recognition.quote']) s.about.recognition.quote = trans['about.recognition.quote'];
+      if (trans['about.recognition.quoteAuthor']) s.about.recognition.quoteAuthor = trans['about.recognition.quoteAuthor'];
+      if (s.about.recognition.items) {
+        s.about.recognition.items.forEach(function(it, i) {
+          if (trans['about.recognition.items.' + i + '.title']) it.title = trans['about.recognition.items.' + i + '.title'];
+          if (trans['about.recognition.items.' + i + '.content']) it.content = trans['about.recognition.items.' + i + '.content'];
+        });
+      }
+    }
+    if (s.about.awards) {
+      s.about.awards.forEach(function(a, i) {
+        if (trans['about.awards.' + i + '.title']) a.title = trans['about.awards.' + i + '.title'];
+        if (a.items) {
+          a.items = a.items.map(function(it, j) {
+            return trans['about.awards.' + i + '.items.' + j] || it;
+          });
+        }
+      });
+    }
+    // CV 简历：已改为文件下载/网盘跳转模式，不再有文字需要翻译
+    // 工作室描述翻译
+    if (s.about.studio && trans['about.studio.description']) {
+      s.about.studio.description = trans['about.studio.description'];
+    }
+  }
+  // contact 区域（新结构：channels 数组）
+  // 小白讲解：遍历用户选的渠道，把每个渠道的"提示文字(label)"替换成译文。
+  //   邮箱地址和链接不翻译（地址是固定的）。翻译键是 contact.<type>.label。
+  if (s.contact) {
+    if (s.contact.channels) {
+      s.contact.channels.forEach(function(ch) {
+        var ctype = ch.type || '';
+        var inputType = (CHANNEL_TYPES[ctype] || {}).inputType;
+        if (inputType === 'email') return;  // 邮箱类型没有 label，跳过
+        if (ch.label && trans['contact.' + ctype + '.label']) {
+          ch.label = trans['contact.' + ctype + '.label'];
+        }
+      });
+    }
+    if (s.contact.collaboration) {
+      if (trans['contact.collaboration.desc']) s.contact.collaboration.desc = trans['contact.collaboration.desc'];
+      if (trans['contact.collaboration.quote']) s.contact.collaboration.quote = trans['contact.collaboration.quote'];
+      if (trans['contact.collaboration.quoteAuthor']) s.contact.collaboration.quoteAuthor = trans['contact.collaboration.quoteAuthor'];
+      if (s.contact.collaboration.items) {
+        s.contact.collaboration.items.forEach(function(it, i) {
+          if (trans['contact.collaboration.items.' + i + '.title']) it.title = trans['contact.collaboration.items.' + i + '.title'];
+          if (trans['contact.collaboration.items.' + i + '.content']) it.content = trans['contact.collaboration.items.' + i + '.content'];
+        });
+      }
+    }
+  }
+  // footer
+  if (s.footer && trans['footer.copyright']) s.footer.copyright = trans['footer.copyright'];
+  // pages（各页面文案）
+  if (s.pages) {
+    Object.keys(s.pages).forEach(function(pageKey) {
+      Object.keys(s.pages[pageKey]).forEach(function(field) {
+        var key = 'pages.' + pageKey + '.' + field;
+        if (trans[key]) s.pages[pageKey][field] = trans[key];
+      });
+    });
+  }
+  // categories（分类名）
+  if (s.categories) {
+    Object.keys(s.categories).forEach(function(catType) {
+      s.categories[catType] = s.categories[catType].map(function(cat, i) {
+        return trans['categories.' + catType + '.' + i] || cat;
+      });
+    });
+  }
+}
+
+/**
+ * 把译文应用到 worksData
+ * 小白讲解：每件作品有 title/series/material/description/category 等字段，
+ *   按作品 id 找对应译文替换。
+ */
+function applyTranslationsToWorks(trans) {
+  worksData.forEach(function(w) {
+    var wid = w.id;
+    if (trans['works.' + wid + '.title']) w.title = trans['works.' + wid + '.title'];
+    if (trans['works.' + wid + '.series']) w.series = trans['works.' + wid + '.series'];
+    if (trans['works.' + wid + '.material']) w.material = trans['works.' + wid + '.material'];
+    if (trans['works.' + wid + '.description']) w.description = trans['works.' + wid + '.description'];
+    if (trans['works.' + wid + '.category']) w.category = trans['works.' + wid + '.category'];
+  });
+}
+
+/**
+ * 把译文应用到 videosData
+ */
+function applyTranslationsToVideos(trans) {
+  videosData.forEach(function(v) {
+    var vid = v.id;
+    if (trans['videos.' + vid + '.title']) v.title = trans['videos.' + vid + '.title'];
+    if (trans['videos.' + vid + '.category']) v.category = trans['videos.' + vid + '.category'];
+  });
+}
+
+/**
+ * 把译文应用到 timelineData
+ */
+function applyTranslationsToTimeline(trans) {
+  timelineData.forEach(function(t) {
+    var tid = t.id;
+    if (trans['timeline.' + tid + '.title']) t.title = trans['timeline.' + tid + '.title'];
+    if (trans['timeline.' + tid + '.tag']) t.tag = trans['timeline.' + tid + '.tag'];
+    if (trans['timeline.' + tid + '.desc']) t.desc = trans['timeline.' + tid + '.desc'];
+  });
+}
+
+/**
+ * 渲染语言选择卡片到 #language-grid
+ * 小白讲解：把 7 种语言（中文 + 6 种外语）渲染成卡片网格。
+ *   每张卡片显示国旗 emoji、中文名、英文名、翻译状态。
+ *   当前选中的语言卡片会高亮显示。
+ */
+function renderLanguageCards() {
+  var grid = document.getElementById('language-grid');
+  if (!grid) return;
+  // 7 种语言：中文（默认）+ 6 种主流外语
+  var langs = [
+    {code: 'zh', flag: '🇨🇳', cn: '中文', en: 'Chinese'},
+    {code: 'en', flag: '🇺🇸', cn: '英语', en: 'English'},
+    {code: 'fr', flag: '🇫🇷', cn: '法语', en: 'Français'},
+    {code: 'ru', flag: '🇷🇺', cn: '俄语', en: 'Русский'},
+    {code: 'es', flag: '🇪🇸', cn: '西班牙语', en: 'Español'},
+    {code: 'ar', flag: '🇸🇦', cn: '阿拉伯语', en: 'العربية'},
+    {code: 'de', flag: '🇩🇪', cn: '德语', en: 'Deutsch'}
+  ];
+  var html = langs.map(function(lang) {
+    var isActive = (currentLang === lang.code);
+    // 判断该语言是否有译文（中文默认可用，其他语言看 translations 里有没有）
+    var isTranslated = (lang.code === 'zh') ||
+                       (translations[lang.code] && Object.keys(translations[lang.code]).length > 0);
+    var statusText = (lang.code === 'zh') ? '默认语言' :
+                     (isTranslated ? '✓ 译文可用' : '暂无译文（点此尝试）');
+    return '<div class="language-card' + (isActive ? ' active' : '') + (isTranslated ? ' translated' : '') +
+           '" data-lang="' + lang.code + '" role="button" tabindex="0">' +
+      '<div class="lang-flag">' + lang.flag + '</div>' +
+      '<div class="lang-name-cn">' + lang.cn + '</div>' +
+      '<div class="lang-name-en">' + lang.en + '</div>' +
+      '<div class="lang-status">' + statusText + '</div>' +
+    '</div>';
+  }).join('');
+  grid.innerHTML = html;
+  // 绑定点击事件：点击卡片切换语言
+  grid.querySelectorAll('.language-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      setLanguage(card.dataset.lang);
+    });
+    // 支持键盘操作（无障碍）：按 Enter 或空格键触发
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setLanguage(card.dataset.lang);
+      }
+    });
+  });
+}
+
+/**
+ * 更新语言卡片激活状态（不重新渲染整个网格，只更新高亮）
+ * 小白讲解：切换语言后调用，让当前选中的卡片显示高亮（金色边框 + ✓ 标记）。
+ */
+function updateLanguageCards() {
+  document.querySelectorAll('.language-card').forEach(function(card) {
+    if (card.dataset.lang === currentLang) card.classList.add('active');
+    else card.classList.remove('active');
+  });
+}
+
+/**
+ * 获取作品状态的显示信息（标签文字 + CSS class），支持多语言
+ * 小白讲解：作品状态（在售/已售/展览中/非卖品）的标签文字很短，
+ *   而且是固定枚举（不是用户输入的内容），所以内置多语言翻译，
+ *   不通过 AI 翻译（AI 只翻译作品标题、描述等动态内容）。
+ *   切换语言时，状态标签也会自动切换成对应语言。
+ * @param {string} status - 状态代码（on_sale/sold/exhibition/not_for_sale）
+ * @returns {Object} {label: '显示文字', class: 'CSS class 名'}
+ */
+function getStatusInfo(status) {
+  // 7 种语言的状态标签翻译（中文 + 6 种外语）
+  var statusLabels = {
+    zh: {on_sale: '可收藏', sold: '已被收藏', exhibition: '展览中', not_for_sale: '非卖品'},
+    en: {on_sale: 'Available', sold: 'Collected', exhibition: 'On Show', not_for_sale: 'Not for Sale'},
+    fr: {on_sale: 'Disponible', sold: 'Collectionné', exhibition: 'En Exposition', not_for_sale: 'Non à Vendre'},
+    ru: {on_sale: 'Доступно', sold: 'Собрано', exhibition: 'На выставке', not_for_sale: 'Не для продажи'},
+    es: {on_sale: 'Disponible', sold: 'Coleccionado', exhibition: 'En Exposición', not_for_sale: 'No en Venta'},
+    ar: {on_sale: 'متاح', sold: 'مُجمَّع', exhibition: 'في المعرض', not_for_sale: 'غير للبيع'},
+    de: {on_sale: 'Verfügbar', sold: 'Gesammelt', exhibition: 'In Ausstellung', not_for_sale: 'Nicht zu Verkaufen'}
+  };
+  // CSS class 名（每种状态对应一种颜色，所有语言通用）
+  var classMap = {
+    on_sale: 'on_sale', sold: 'sold', exhibition: 'exhibition', not_for_sale: 'not_for_sale'
+  };
+  var langLabels = statusLabels[currentLang] || statusLabels.zh;
+  var key = status || 'on_sale';
+  return {
+    label: langLabels[key] || langLabels.on_sale,
+    class: classMap[key] || 'on_sale'
+  };
+}
+
+// 联系方式渠道类型注册表（主站用）
+// 小白讲解：这里登记了所有可选的联系渠道。inputType 决定卡片怎么显示：
+//   qr=显示二维码图片，link=显示"访问XX"按钮，email=显示邮箱地址。
+var CHANNEL_TYPES = {
+  wechat:         {name:'微信',       inputType:'qr'},
+  wechatOfficial: {name:'微信公众号', inputType:'qr'},
+  email:          {name:'邮箱',       inputType:'email'},
+  bilibili:       {name:'B站',        inputType:'link'},
+  xiaohongshu:    {name:'小红书',     inputType:'link'},
+  weibo:          {name:'微博',       inputType:'link'},
+  facebook:       {name:'Facebook',  inputType:'link'},
+  twitter:        {name:'Twitter',   inputType:'link'},
+  youtube:        {name:'YouTube',   inputType:'link'},
+  instagram:      {name:'Instagram', inputType:'link'}
+};
+
+// 各渠道的 SVG 图标（小白讲解：每个渠道一张图标，用线条风格保持统一）
+var CHANNEL_SVGS = {
+  wechat: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  wechatOfficial: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  email: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  bilibili: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+  xiaohongshu: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  weibo: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  facebook: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+  twitter: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>',
+  youtube: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>',
+  instagram: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  default: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+};
+
+/**
+ * 根据用户选择的渠道数组动态渲染联系页卡片
+ * 小白讲解：channels 是用户在管理页选好的最多4个渠道，按顺序渲染成卡片。
+ *   qr 类型显示二维码图片+提示文字；link 类型显示提示文字+访问按钮；
+ *   email 类型显示邮箱地址。
+ * @param {Array} channels - 渠道数组，每项 {type,label,value,url,qrImage}
+ */
+function renderContactChannels(channels) {
+  var grid = document.getElementById('site-contact-grid');
+  if (!grid) return;
+  if (!channels || channels.length === 0) {
+    grid.innerHTML = '<p style="color:var(--color-text-muted);text-align:center;">暂未设置联系方式</p>';
+    return;
+  }
+  grid.innerHTML = channels.map(function(ch) {
+    var ctype = ch.type || '';
+    var t = CHANNEL_TYPES[ctype] || {name: ctype, inputType: 'link'};
+    var iconSvg = CHANNEL_SVGS[ctype] || CHANNEL_SVGS.default;
+    var body = '';
+    if (t.inputType === 'qr') {
+      // 二维码类型：显示二维码图片，没图则显示占位
+      var hasImg = ch.qrImage;
+      body = '<p>' + (ch.label || '') + '</p>' +
+        '<div class="qr-code">' +
+          (hasImg ? '<img src="' + ch.qrImage + '" alt="' + t.name + '二维码" style="width:100%;height:100%;object-fit:contain;border-radius:var(--radius-md);">' : '<span>' + t.name + '二维码<br>（待上传）</span>') +
+        '</div>';
+    } else if (t.inputType === 'email') {
+      // 邮箱类型：只显示邮箱地址
+      body = '<p>' + (ch.value || '') + '</p>';
+    } else {
+      // 链接类型：显示提示文字 + 访问按钮
+      body = '<p>' + (ch.label || '') + '</p>' +
+        '<a href="' + (ch.url || '#') + '" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">访问' + t.name + '</a>';
+    }
+    return '<div class="contact-card reveal">' + iconSvg + '<h3>' + t.name + '</h3>' + body + '</div>';
+  }).join('');
+  // 重新观察渐显动画（小白讲解：新渲染的卡片需要重新绑定滚动渐显）
+  if (window.revealObserver) {
+    grid.querySelectorAll('.reveal').forEach(function(el) { window.revealObserver.observe(el); });
+  }
+}
+
+/**
+ * 把 site.json 中的设置应用到页面 DOM 元素上
+ * 小白讲解：就像"填表"一样——site.json 里有什么文字，就把它填到网页上对应的位置。
+ *   这样以后改文字只需要通过管理工具改 site.json，不用再翻 HTML 了。
+ */
+function applySiteSettings() {
+  const s = siteData;
+  if (!s || !s.site) return;
+
+  // site 基本信息
+  if (s.site.title) document.title = s.site.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && s.site.description) metaDesc.content = s.site.description;
+  const navLogo = document.querySelector('.nav-logo');
+  if (navLogo && s.site.navName) navLogo.textContent = s.site.navName;
+
+  // hero 区域
+  const heroTitle = document.getElementById('site-hero-name');
+  if (heroTitle && s.hero && s.hero.name) heroTitle.textContent = s.hero.name;
+  const heroSub = document.getElementById('site-hero-subtitle');
+  if (heroSub && s.hero && s.hero.subtitle) heroSub.textContent = s.hero.subtitle;
+  if (s.hero && s.hero.buttons) {
+    const btns = document.querySelectorAll('.hero-actions .btn');
+    s.hero.buttons.forEach((text, i) => { if (btns[i]) btns[i].textContent = text; });
+  }
+
+  // hero 背景图
+  if (s.hero && s.hero.bgImage) {
+    const heroBg = document.getElementById('hero-bg');
+    if (heroBg) heroBg.style.backgroundImage = "url('" + s.hero.bgImage + "')";
+  }
+
+  // about 区域
+  const aboutName = document.getElementById('site-about-name');
+  if (aboutName && s.about && s.about.name) aboutName.textContent = s.about.name;
+  // 关于页头像
+  const aboutPortrait = document.getElementById('site-about-portrait');
+  if (aboutPortrait && s.about && s.about.portrait) aboutPortrait.src = s.about.portrait;
+  const aboutSub = document.getElementById('site-about-subtitle');
+  if (aboutSub && s.about && s.about.subtitle) aboutSub.textContent = s.about.subtitle;
+  if (s.about && s.about.bio) {
+    const bioContainer = document.getElementById('site-about-bio');
+    if (bioContainer) bioContainer.innerHTML = s.about.bio.map(p => '<p>' + p + '</p>').join('');
+  }
+  const aboutQuote = document.getElementById('site-about-quote');
+  if (aboutQuote && s.about && s.about.quote) aboutQuote.textContent = s.about.quote;
+  const aboutQuoteAuthor = document.getElementById('site-about-quote-author');
+  if (aboutQuoteAuthor && s.about && s.about.quoteAuthor) aboutQuoteAuthor.textContent = s.about.quoteAuthor;
+
+  // contact 区域（动态渲染用户选择的渠道卡片，最多 4 张）
+  // 小白讲解：渠道由艺术家在管理后台自选（微信/公众号/邮箱/B站/小红书等），
+  //   渲染逻辑在 renderContactChannels 函数里，根据渠道类型显示二维码/链接/邮箱。
+  renderContactChannels(s.contact && s.contact.channels);
+
+  // ====== 关于页面：艺术理念 / 学历与经历 / 媒体与评价 / 获奖记录 ======
+  // 小白讲解：这几个区块以前是写死在 HTML 里的，现在改成从 site.json 动态读取，
+  //   艺术家在管理工具里改了内容，主站刷新就能看到新内容，不用再翻 HTML 文件。
+
+  // 艺术理念（绘画风格、文化根基、精神寄托……）—— 每项是 {title, content}
+  renderInfoCards('site-philosophy-cards', s.about && s.about.philosophy);
+
+  // 学历与经历（教育背景、职业经历、代表系列……）—— 每项是 {title, items:[...]}
+  renderListCards('site-background-cards', s.about && s.about.background);
+
+  // 媒体与评价：引言 + 卡片列表
+  if (s.about && s.about.recognition) {
+    const recQuote = document.getElementById('site-recognition-quote');
+    if (recQuote && s.about.recognition.quote) recQuote.textContent = s.about.recognition.quote;
+    const recQuoteAuthor = document.getElementById('site-recognition-quote-author');
+    if (recQuoteAuthor && s.about.recognition.quoteAuthor) recQuoteAuthor.textContent = s.about.recognition.quoteAuthor;
+    renderInfoCards('site-recognition-cards', s.about.recognition.items);
+  }
+
+  // 获奖记录（按年份分组）—— 每项是 {title, items:[...]}
+  renderListCards('site-awards-cards', s.about && s.about.awards);
+
+  // ====== CV 简历渲染 ======
+  // 小白讲解：CV 分5个分类（教育/个展/群展/获奖/媒体），每个分类按年份倒序排列。
+  //   年份倒序就是新的在前、旧的在后，符合简历的惯例。
+  renderCV(s.about && s.about.cv);
+
+  // ====== 工作室展示渲染 ======
+  // 小白讲解：工作室区块展示一段创作描述 + 多张工作室照片。
+  //   照片支持点击放大查看（用 lightbox 效果）。
+  renderStudio(s.about && s.about.studio);
+
+  // ====== 联系页面：商业合作 ======
+  // 小白讲解：商业合作区块包含一段描述、几张卡片（作品收藏/展览邀请/媒体采访）、一段引言
+  if (s.contact && s.contact.collaboration) {
+    const colDesc = document.getElementById('site-collaboration-desc');
+    if (colDesc && s.contact.collaboration.desc) colDesc.textContent = s.contact.collaboration.desc;
+    renderInfoCards('site-collaboration-cards', s.contact.collaboration.items);
+    const colQuote = document.getElementById('site-collaboration-quote');
+    if (colQuote && s.contact.collaboration.quote) colQuote.textContent = s.contact.collaboration.quote;
+    const colQuoteAuthor = document.getElementById('site-collaboration-quote-author');
+    if (colQuoteAuthor && s.contact.collaboration.quoteAuthor) colQuoteAuthor.textContent = s.contact.collaboration.quoteAuthor;
+  }
+
+  // footer 区域
+  const footerCopy = document.getElementById('site-footer-copy');
+  if (footerCopy && s.footer && s.footer.copyright) footerCopy.textContent = s.footer.copyright;
+
+  // ====== 页面文案填充（小白讲解：从 site.json 的 pages 字段读取各页面标题和描述）======
+  // 小白讲解：以前各页面的标题（如"作品集"、"视频展厅"）和描述都写死在 HTML 里，
+  //   现在改成从 site.json 读取，管理员在管理工具里改了文字，主站刷新就能看到。
+  if (s.pages) {
+    // 首页
+    fillText('site-home-latest-label', s.pages.home && s.pages.home.latestLabel);
+    fillText('site-home-latest-title', s.pages.home && s.pages.home.latestTitle);
+    fillText('site-home-latest-desc', s.pages.home && s.pages.home.latestDesc);
+    fillText('site-home-exh-btn', s.pages.home && s.pages.home.exhibitionBtn);
+    // 作品集
+    fillText('site-works-label', s.pages.works && s.pages.works.label);
+    fillText('site-works-title', s.pages.works && s.pages.works.title);
+    fillText('site-works-desc', s.pages.works && s.pages.works.desc);
+    if (s.pages.works && s.pages.works.searchPlaceholder) {
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.placeholder = s.pages.works.searchPlaceholder;
+    }
+    // 视频
+    fillText('site-videos-label', s.pages.videos && s.pages.videos.label);
+    fillText('site-videos-title', s.pages.videos && s.pages.videos.title);
+    fillText('site-videos-desc', s.pages.videos && s.pages.videos.desc);
+    // 关于
+    if (s.pages.about) {
+      const portrait = document.getElementById('site-about-portrait');
+      if (portrait && s.pages.about.portraitAlt) portrait.alt = s.pages.about.portraitAlt;
+      fillText('site-about-contact-btn', s.pages.about.contactBtn);
+      fillText('site-about-timeline-btn', s.pages.about.timelineBtn);
+      fillText('site-about-philosophy-label', s.pages.about.philosophyLabel);
+      fillText('site-about-philosophy-title', s.pages.about.philosophyTitle);
+      fillText('site-about-background-label', s.pages.about.backgroundLabel);
+      fillText('site-about-background-title', s.pages.about.backgroundTitle);
+      fillText('site-about-recognition-label', s.pages.about.recognitionLabel);
+      fillText('site-about-recognition-title', s.pages.about.recognitionTitle);
+      // CV 和工作室区块文案
+      fillText('site-about-cv-label', s.pages.about.cvLabel);
+      fillText('site-about-cv-title', s.pages.about.cvTitle);
+      fillText('site-about-studio-label', s.pages.about.studioLabel);
+      fillText('site-about-studio-title', s.pages.about.studioTitle);
+    }
+    // 展览时间线
+    fillText('site-timeline-label', s.pages.timeline && s.pages.timeline.label);
+    fillText('site-timeline-title', s.pages.timeline && s.pages.timeline.title);
+    fillText('site-timeline-desc', s.pages.timeline && s.pages.timeline.desc);
+    fillText('site-timeline-awards-label', s.pages.timeline && s.pages.timeline.awardsLabel);
+    fillText('site-timeline-awards-title', s.pages.timeline && s.pages.timeline.awardsTitle);
+    // 联系
+    fillText('site-contact-label', s.pages.contact && s.pages.contact.label);
+    fillText('site-contact-title', s.pages.contact && s.pages.contact.title);
+    fillText('site-contact-desc', s.pages.contact && s.pages.contact.desc);
+    fillText('site-contact-collaboration-label', s.pages.contact && s.pages.contact.collaborationLabel);
+    fillText('site-contact-collaboration-title', s.pages.contact && s.pages.contact.collaborationTitle);
+  }
+
+  // ====== 分类按钮动态渲染（小白讲解：从 site.json 的 categories 字段读取分类列表，动态生成过滤按钮）======
+  // 小白讲解：以前作品集的分类按钮（全部/油画/素描/...）写死在 HTML 里，
+  //   现在改成从 site.json 读取，管理员在管理工具里增删分类后，主站刷新就能看到新按钮。
+  if (s.categories) {
+    // 作品页：渲染分类下拉框 + 联动渲染系列下拉框
+    renderWorksCategorySelect(s.categories.works || ['全部']);
+    renderWorksSeriesSelect();
+    // 视频页：保持按钮组不变
+    renderFilterButtons('videos-filter-buttons', s.categories.videos || ['全部'], 'data-video-category');
+  }
+}
+
+/**
+ * 显示数据加载失败的友好提示
+ * 小白讲解：如果用户直接双击 index.html 打开（file:// 协议），
+ * 浏览器出于安全考虑禁止读取旁边的 JSON 文件，这里给出解决办法。
+ *
+ * @param {Error} err - 错误对象
+ */
+function showDataLoadError(err) {
+  // 判断是不是"本地直接双击打开 HTML"导致的失败
+  const isFileProtocol = location.protocol === 'file:';
+  const msg = isFileProtocol
+    ? '你正在本地直接打开 HTML 文件。由于浏览器安全策略，无法读取 data/ 目录下的 JSON 数据文件。<br><br>请用以下任一方式预览：<br>① 用 VS Code 的「Live Server」插件打开本文件；<br>② 在项目根目录运行 <code>python -m http.server</code>，然后访问 http://localhost:8000；<br>③ 直接上传到 GitHub Pages，部署后访问线上地址即可正常显示。'
+    : `数据文件加载失败，请检查 data/ 目录下的 JSON 文件是否存在且格式正确。<br><br><small>错误详情：${err.message}</small>`;
+
+  // 在页面顶部插入醒目的黄色提示条
+  document.body.insertAdjacentHTML('afterbegin', `
+    <div style="position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff3cd;color:#856404;padding:20px 28px;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,0.18);z-index:9999;max-width:560px;font-size:14px;line-height:1.7;border-left:4px solid #ffc107;">
+      <div style="font-weight:700;font-size:15px;margin-bottom:8px;">⚠ 作品数据加载失败</div>
+      <div>${msg}</div>
+    </div>
+  `);
+}
+
+/* 当前状态 */
+let currentCategory = '全部';
+let currentSeries = '全部';
+let currentSearch = '';
+let lightboxWorks = [];
+let lightboxIndex = 0;
+/**
+ * 小白讲解：featuredWorks 存的是首页"最新作品"栏显示的那6件精选作品。
+ * 点击首页的作品卡片时，灯箱（放大查看）只需要在这6件里面切换，
+ * 不需要跳到其他非精选作品，所以单独存一份。
+ */
+let featuredWorks = [];
+
+/* ============================================
+   夜间模式
+   ============================================ */
+function initTheme() {
+  const saved = localStorage.getItem('darkMode');
+  if (saved === 'true') {
+    document.documentElement.dataset.theme = 'dark';
+  } else if (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+}
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  if (isDark) {
+    document.documentElement.dataset.theme = '';
+    localStorage.setItem('darkMode', 'false');
+  } else {
+    document.documentElement.dataset.theme = 'dark';
+    localStorage.setItem('darkMode', 'true');
+  }
+}
+
+/* ============================================
+   导航栏滚动效果
+   ============================================ */
+function initNavbarScroll() {
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }, { passive: true });
+}
+
+/* ============================================
+   汉堡菜单
+   ============================================ */
+function initHamburger() {
+  const btn = document.querySelector('.nav-hamburger');
+  const menu = document.querySelector('.nav-mobile-menu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+  menu.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      btn.classList.remove('open');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+}
+
+/* ============================================
+   页面切换 — 单页应用核心
+   ============================================ */
+function switchPage(pageName) {
+  // 隐藏所有页面
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // 显示目标页面
+  const target = document.getElementById('page-' + pageName);
+  if (target) target.classList.add('active');
+  // 更新导航高亮
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === pageName);
+  });
+  // 滚动到顶部
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // 作品集页显示联系浮标，其他页面隐藏
+  const contactFloat = document.getElementById('contact-float');
+  if (contactFloat) {
+    contactFloat.style.display = (pageName === 'works') ? '' : 'none';
+  }
+  // 重新触发滚动渐显
+  setTimeout(initReveal, 100);
+}
+
+function initNavigation() {
+  // 所有带 data-page 属性的元素都绑定点击事件
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const page = el.dataset.page;
+      if (page) switchPage(page);
+    });
+  });
+}
+
+/* ============================================
+   渲染首页 Hero 背景图 + 最新作品
+   ============================================ */
+function renderHome() {
+  // Hero 背景图（优先用 site.json 设置的背景图，没有则用第一张作品图）
+  const heroBg = document.getElementById('hero-bg');
+  if (heroBg) {
+    const customBg = siteData && siteData.hero && siteData.hero.bgImage;
+    heroBg.style.backgroundImage = customBg
+      ? `url('${customBg}')`
+      : (worksData[0] ? `url('${worksData[0].image}')` : '');
+  }
+
+  // 最新作品（取 featured 的，按年份倒序排列，最新在前，最多6张）
+  // 小白讲解：把首页要展示的6件精选作品存到全局变量 featuredWorks 里，
+  //   这样点击卡片打开灯箱时，就能在正确的列表里找到这件作品并展示信息
+  featuredWorks = worksData
+    .filter(w => w.featured)
+    .sort((a, b) => (b.year || 0) - (a.year || 0))
+    .slice(0, 6);
+  const grid = document.getElementById('featured-works-grid');
+  if (!grid) return;
+
+  grid.innerHTML = featuredWorks.map(w => {
+    // 作品状态角标和文字（小白讲解：根据 status 字段显示不同颜色的标签）
+    const st = getStatusInfo(w.status);
+    return `
+      <div class="work-card" data-id="${w.id}">
+        <div class="work-card-img-wrap">
+          <img src="${w.thumbnail || w.image}" alt="${w.title}" loading="lazy" onload="this.classList.add('loaded')">
+          <span class="work-status-badge ${st.class}">${st.label}</span>
+        </div>
+        <div class="work-card-info">
+          <div class="work-card-title">${w.title}</div>
+          <div class="work-card-meta">
+            <span>${w.series}</span>
+            <span>${w.year}</span>
+            <span>${w.material}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 点击作品卡片打开灯箱
+  // 小白讲解：用 featuredWorks（首页精选的那6件）而不是 worksData（全部作品），
+  //   这样灯箱里的"上一张/下一张"就只在这6件之间切换，体验和作品集页面一致
+  grid.querySelectorAll('.work-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      const id = parseInt(card.dataset.id);
+      openLightbox(id, featuredWorks);
+    });
+  });
+}
+
+/* ============================================
+   作品集：分类筛选 + 瀑布流 + 搜索
+   ============================================ */
+function filterWorks() {
+  let filtered = worksData;
+  if (currentCategory !== '全部') {
+    filtered = filtered.filter(w => w.category === currentCategory);
+  }
+  // 系列筛选：只有选了具体系列（非"全部"）才过滤
+  if (currentSeries !== '全部') {
+    filtered = filtered.filter(w => w.series === currentSeries);
+  }
+  if (currentSearch) {
+    const kw = currentSearch.toLowerCase();
+    filtered = filtered.filter(w =>
+      w.title.toLowerCase().includes(kw) ||
+      w.series.toLowerCase().includes(kw) ||
+      w.material.toLowerCase().includes(kw) ||
+      w.description.toLowerCase().includes(kw)
+    );
+  }
+  // 按年份从新到旧排序（固定，不再暴露给用户切换）
+  // 小白讲解：删除排序下拉框后，作品始终按"新→旧"展示，
+  //   年份相同时用 id 作为次要排序（id 大的靠前，即新添加的靠前），保证顺序稳定
+  filtered = filtered.slice().sort((a, b) => (b.year || 0) - (a.year || 0) || b.id - a.id);
+  return filtered;
+}
+
+function renderMasonry() {
+  const container = document.getElementById('works-masonry');
+  if (!container) return;
+  const works = filterWorks();
+
+  if (works.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="column-span: all;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>没有找到匹配的作品</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = works.map((w, idx) => {
+    // 作品状态角标
+    const st = getStatusInfo(w.status);
+    return `
+      <div class="masonry-item reveal reveal-delay-${Math.min(idx % 6 + 1, 6)}" data-id="${w.id}">
+        <img src="${w.thumbnail || w.image}" alt="${w.title}" loading="lazy" onload="this.classList.add('loaded')">
+        <span class="work-status-badge ${st.class}">${st.label}</span>
+        <div class="masonry-item-overlay">
+          <h4>${w.title}</h4>
+          <p>${w.series} · ${w.year} · ${w.material}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 绑定点击灯箱
+  container.querySelectorAll('.masonry-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const id = parseInt(item.dataset.id);
+      openLightbox(id, filterWorks());
+    });
+  });
+
+  initReveal();
+}
+
+function initWorksFilters() {
+  // 分类下拉框 change 事件
+  // 小白讲解：用户选分类时，更新 currentCategory，然后联动重新渲染系列下拉框，
+  //   最后重新渲染瀑布流作品列表。
+  const categorySelect = document.getElementById('works-category-select');
+  if (categorySelect) {
+    categorySelect.addEventListener('change', (e) => {
+      currentCategory = e.target.value;
+      // 切换分类后联动重新渲染系列下拉框（内部会重置 currentSeries 为"全部"）
+      renderWorksSeriesSelect();
+      renderMasonry();
+    });
+  }
+
+  // 系列下拉框 change 事件
+  const seriesSelect = document.getElementById('works-series-select');
+  if (seriesSelect) {
+    seriesSelect.addEventListener('change', (e) => {
+      currentSeries = e.target.value;
+      renderMasonry();
+    });
+  }
+
+  // 搜索框
+  const input = document.getElementById('search-input');
+  if (input) {
+    let timer;
+    input.addEventListener('input', (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        currentSearch = e.target.value.trim();
+        renderMasonry();
+      }, 300);
+    });
+  }
+}
+
+/* ============================================
+   灯箱
+   ============================================ */
+function openLightbox(id, worksList) {
+  lightboxWorks = worksList;
+  lightboxIndex = worksList.findIndex(w => w.id === id);
+  if (lightboxIndex === -1) return;
+  renderLightboxContent();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function prevLightbox() {
+  if (lightboxIndex > 0) { lightboxIndex--; renderLightboxContent(); }
+}
+function nextLightbox() {
+  if (lightboxIndex < lightboxWorks.length - 1) { lightboxIndex++; renderLightboxContent(); }
+}
+/**
+ * 根据当前语言把人民币价格字符串转换为对应货币显示
+ * 小白讲解：价格原格式是 "￥90000"。中文时原样返回；
+ *   其它语言时取出数字、乘以汇率、取整、拼上货币符号和"实时汇率"提示。
+ * @param {string} priceStr - 原始价格字符串，如 "￥90000"
+ * @returns {string} 转换后的显示字符串
+ */
+function formatPrice(priceStr) {
+  if (!priceStr) return '';
+  // 中文或没有汇率配置时，原样返回
+  if (currentLang === 'zh' || !siteData || !siteData.exchangeRates) return priceStr;
+  var rates = siteData.exchangeRates.rates || {};
+  var cfg = rates[currentLang];
+  if (!cfg) return priceStr;
+  // 用正则提取价格里的数字部分（去掉 ￥ 和千分位逗号）
+  var numMatch = String(priceStr).replace(/,/g, '').match(/\d+(\.\d+)?/);
+  if (!numMatch) return priceStr;
+  var cny = parseFloat(numMatch[0]);
+  // 检测"万"字：如果价格含"万"或"萬"，数字乘以10000
+  // 小白讲解：中文价格有时写"7万元"而不是"70000元"，
+  //   正则只会提取"7"，需要检测"万"字并乘以10000才是真实金额。
+  if (/万|萬/.test(String(priceStr))) {
+    cny = cny * 10000;
+  }
+  var converted = Math.round(cny * cfg.rate);
+  // 加千分位逗号，方便阅读
+  var formatted = converted.toLocaleString('en-US');
+  return cfg.symbol + formatted + ' ' + cfg.note;
+}
+
+function renderLightboxContent() {
+  const work = lightboxWorks[lightboxIndex];
+  if (!work) return;
+  // 小白讲解：先显示加载动画，图片预加载完成后再显示真实图片。
+  //   这样用户点击图片时立刻看到旋转动画，知道在加载，不会以为卡死了。
+  //   尤其是大图（1MB+）在 GitHub Pages 上加载慢，这个动画能明显改善体验。
+  const wrapper = document.querySelector('.lightbox-image-wrapper');
+  wrapper.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;"><div class="lightbox-loader"></div><div class="lightbox-loading-text">加载中...</div></div>';
+  // 用 new Image() 预加载图片，加载完再插入页面
+  const img = new Image();
+  img.onload = function() {
+    wrapper.innerHTML = '';
+    wrapper.appendChild(img);
+  };
+  img.onerror = function() {
+    wrapper.innerHTML = '<div style="color:rgba(255,255,255,0.6);font-size:14px;">图片加载失败，请检查网络</div>';
+  };
+  img.src = work.image;
+  img.alt = work.title;
+  img.style.maxWidth = '100%';
+  img.style.maxHeight = '85vh';
+  img.style.objectFit = 'contain';
+  img.style.borderRadius = 'var(--radius-md)';
+  // 状态和价格显示（小白讲解：状态标签用 getStatusInfo 函数获取，支持多语言）
+  const statusInfo = getStatusInfo(work.status);
+  const statusText = statusInfo.label;
+  const showPrice = work.status !== 'not_for_sale' && work.price;
+  document.querySelector('.lightbox-info').innerHTML = `
+    <div class="label">作品信息</div>
+    <h3>${work.title}</h3>
+    <p><strong>状态：</strong>${statusText}</p>
+    ${showPrice ? `<p><strong>价格：</strong>${formatPrice(work.price)}</p>` : ''}
+    <p><strong>系列：</strong>${work.series}</p>
+    <p><strong>分类：</strong>${work.category}</p>
+    <p><strong>年份：</strong>${work.year}</p>
+    <p><strong>材料：</strong>${work.material}</p>
+    <p><strong>尺寸：</strong>${work.size}</p>
+    <p style="margin-top: 12px; color: rgba(255,255,255,0.9);">${work.description}</p>
+  `;
+  document.querySelector('.lightbox-prev').style.display = lightboxIndex > 0 ? 'flex' : 'none';
+  document.querySelector('.lightbox-next').style.display = lightboxIndex < lightboxWorks.length - 1 ? 'flex' : 'none';
+}
+function initLightbox() {
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') prevLightbox();
+    else if (e.key === 'ArrowRight') nextLightbox();
+  });
+  document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  document.querySelector('.lightbox-prev').addEventListener('click', prevLightbox);
+  document.querySelector('.lightbox-next').addEventListener('click', nextLightbox);
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+
+  // 触屏滑动
+  const lb = document.getElementById('lightbox');
+  let startX = 0, startY = 0;
+  lb.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const diffX = e.changedTouches[0].clientX - startX;
+    const diffY = e.changedTouches[0].clientY - startY;
+    if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) prevLightbox(); else nextLightbox();
+    }
+  }, { passive: true });
+}
+
+/* ============================================
+   视频页面 — 封面图 + 点击加载 iframe
+   ============================================ */
+function renderVideos() {
+  const grid = document.getElementById('video-grid');
+  if (!grid) return;
+
+  // 视频卡片 + 占位提示
+  const placeholders = [
+    { category: '创作过程', title: '创作过程视频', desc: '更多创作过程视频即将上线' },
+    { category: '展览纪录', title: '展览纪录视频', desc: '更多展览纪录视频即将上线' }
+  ];
+
+  let html = videosData.map(v => `
+    <div class="video-card" data-category="${v.category}">
+      <div class="video-wrapper">
+        <div class="video-cover" data-bvid="${v.bvid}" style="background-image: url('${v.cover}')">
+          <div class="video-play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3>${v.title}</h3>
+        <span class="video-tag">${v.category}</span>
+      </div>
+    </div>
+  `).join('');
+
+  html += placeholders.map(p => `
+    <div class="video-card" data-category="${p.category}" style="display:flex;align-items:center;justify-content:center;min-height:280px;">
+      <div style="text-align:center;padding:2rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:48px;height:48px;margin:0 auto 1rem;opacity:0.3;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <p style="color:var(--color-text-muted);font-size:0.875rem;">${p.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  grid.innerHTML = html;
+
+  // 点击封面加载 iframe
+  grid.querySelectorAll('.video-cover').forEach(cover => {
+    cover.addEventListener('click', () => {
+      const bvid = cover.dataset.bvid;
+      const wrapper = cover.parentElement;
+      // 替换为 iframe，autoplay=1 自动播放
+      // 注意：必须用 https:// 开头，不能用 //，否则 file:// 协议预览时会失败
+      wrapper.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&page=1&autoplay=1&high_quality=1&danmaku=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts allow-popups allow-presentation"></iframe>`;
+    });
+  });
+}
+
+function initVideoFilters() {
+  // 小白讲解：用事件委托绑定到父容器，这样动态生成的按钮也能响应点击
+  const videosFilterContainer = document.getElementById('videos-filter-buttons');
+  if (videosFilterContainer) {
+    videosFilterContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn[data-video-category]');
+      if (!btn) return;
+      videosFilterContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.videoCategory;
+      document.querySelectorAll('#video-grid .video-card').forEach(card => {
+        if (cat === '全部' || card.dataset.category === cat) card.style.display = '';
+        else card.style.display = 'none';
+      });
+    });
+  }
+}
+
+/* ============================================
+   时间轴
+   ============================================ */
+function renderTimeline() {
+  const container = document.getElementById('timeline-container');
+  if (!container) return;
+  container.innerHTML = timelineData.map((item, index) => `
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">${item.year || ''}</div>
+      <div class="timeline-content">
+        <h4>${item.title}</h4>
+        <p>${item.desc}</p>
+        ${item.tag ? `<span class="award-tag">${item.tag}</span>` : ''}
+        ${item.images && item.images.length ? `
+          <div class="timeline-thumbs">
+            ${item.images.map((img, i) => `<img class="timeline-thumb" src="${img}" alt="${item.title} - 图 ${i+1}" onclick="openTimelineLightbox(${index}, ${i})" loading="lazy">`).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `).join('');
+  // 重新注册新渲染元素的滚动动画
+  initReveal();
+}
+
+/**
+ * 渲染置顶展览大图轮播（取时间线第 1 条）
+ * 小白讲解：timelineData[0] 是最新展览，它的 images 数组里所有图都会在展览页面顶部横向轮播展示
+ */
+function renderExhibitionHero() {
+  const heroWrap = document.getElementById('exhibition-hero-wrap');
+  if (!heroWrap) return;
+  const featured = timelineData[0];
+  if (!featured || !featured.images || !featured.images.length) {
+    // 没图：整个区域隐藏
+    heroWrap.style.display = 'none';
+    return;
+  }
+  // 渲染轮播图
+  const carousel = document.getElementById('exhibition-carousel');
+  if (carousel) {
+    carousel.innerHTML = featured.images.map((img, i) => `
+      <div class="carousel-item" onclick="openTimelineLightbox(0, ${i})">
+        <img src="${img}" alt="${featured.title || '展览现场'} - 图 ${i+1}" loading="lazy">
+        ${featured.images.length > 1 ? `<div class="carousel-counter">${i+1} / ${featured.images.length}</div>` : ''}
+      </div>
+    `).join('');
+  }
+  // 填充文字
+  const exHeroDate = document.getElementById('site-exh-hero-date');
+  const exHeroTitle = document.getElementById('site-exh-hero-title');
+  const exHeroDesc = document.getElementById('site-exh-hero-desc');
+  if (exHeroDate) exHeroDate.textContent = featured.year || '';
+  if (exHeroTitle) exHeroTitle.textContent = featured.title || '';
+  if (exHeroDesc) exHeroDesc.textContent = featured.desc || '';
+  heroWrap.style.display = '';
+}
+
+/**
+ * 渲染首页底部小预览图（取时间线第 1 条的第 1 张图）
+ * 小白讲解：首页关于艺术家区块下面有一个 200×140 的小预览，自动用最新展览的第 1 张图
+ */
+function renderHomeExhibitionPreview() {
+  const exImage = document.getElementById('site-exh-image');
+  const exDate = document.getElementById('site-exh-date');
+  const exTitle = document.getElementById('site-exh-title');
+  const exDesc = document.getElementById('site-exh-desc');
+  const featured = timelineData[0];
+  if (!featured) return;
+  if (exDate) exDate.textContent = featured.year || '';
+  if (exTitle) exTitle.textContent = featured.title || '';
+  if (exDesc) exDesc.textContent = featured.desc || '';
+  if (exImage) {
+    if (featured.images && featured.images[0]) {
+      exImage.src = featured.images[0];
+      exImage.style.display = '';
+    } else {
+      exImage.style.display = 'none';
+    }
+  }
+}
+
+/**
+ * 打开灯箱查看某条展览的多张图
+ * 小白讲解：复用作品集的灯箱组件，把展览图片转成灯箱需要的格式
+ */
+function openTimelineLightbox(timelineIndex, imageIndex) {
+  const item = timelineData[timelineIndex];
+  if (!item || !item.images || !item.images.length) return;
+  // 把展览图片转成灯箱需要的作品对象格式
+  const worksList = item.images.map((img, i) => ({
+    id: 'tl-' + timelineIndex + '-' + i,
+    image: img,
+    title: item.title,
+    series: '展览现场',
+    category: '展览',
+    year: item.year || '',
+    material: '',
+    size: '',
+    description: item.desc || ''
+  }));
+  openLightbox(worksList[imageIndex].id, worksList);
+}
+
+/* ============================================
+   滚动渐显
+   ============================================ */
+let revealObserver;
+function initReveal() {
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+}
+
+/* ============================================
+   回到顶部
+   ============================================ */
+function initBackToTop() {
+  const btn = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* ============================================
+   初始化
+   ============================================ */
+document.addEventListener('DOMContentLoaded', async () => {
+  // 初始化不依赖数据的 UI 组件（这些可以先跑，不用等数据加载完）
+  initTheme();
+  initNavbarScroll();
+  initHamburger();
+  initNavigation();
+  initLightbox();
+  initBackToTop();
+
+  // 异步加载 JSON 数据；失败则不渲染内容（错误提示已由 showDataLoadError 显示）
+  const ok = await loadData();
+  if (!ok) return;
+
+  // ====== 多语言：应用当前语言（首次加载时如果 localStorage 有语言偏好，应用译文）======
+  // 小白讲解：applyLanguageAndRender 会从原始数据恢复，应用译文，然后渲染所有页面。
+  //   它内部已经调用了 applySiteSettings / renderHome / renderMasonry 等所有渲染函数。
+  applyLanguageAndRender();
+
+  // 渲染语言选择卡片（语言页面的内容）
+  renderLanguageCards();
+  // 绑定"恢复中文"按钮
+  var resetLangBtn = document.getElementById('reset-lang-btn');
+  if (resetLangBtn) {
+    resetLangBtn.addEventListener('click', function() { setLanguage('zh'); });
+  }
+  // 设置 html lang 属性（辅助功能，告诉搜索引擎/屏幕阅读器当前页面语言）
+  document.documentElement.lang = (currentLang === 'zh') ? 'zh-CN' : currentLang;
+
+  // 主题切换按钮
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.addEventListener('click', toggleTheme);
+  });
+
+  // 触发首次滚动渐显
+  setTimeout(initReveal, 100);
+});
+</script>
+
+</body>
+</html>
